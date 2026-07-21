@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10192b">
+<meta name="description" content="Roteiro da viagem a Foz do Iguacu, agosto de 2026.">
+<title>Roteiro Foz do Iguaçu</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Roteiro Foz">
+<style>
+:root{
+  --ink:#10192b;
+  --ink-soft:#4a5568;
+  --paper:#ffffff;
+  --cream:#f5f2ec;
+  --line:#ddd7cb;
+  --rust:#b8410e;
+  --rust-soft:#fbeee6;
+  --blue:#1b4f8a;
+  --blue-soft:#e7eef7;
+  --green:#1f6f4a;
+  --green-soft:#e8f2ec;
+
+  --scale:1;
+  --fs-day:calc(28px * var(--scale));
+  --fs-block:calc(20px * var(--scale));
+  --fs-body:calc(17px * var(--scale));
+  --fs-time:calc(13px * var(--scale));
+  --fs-support:calc(15px * var(--scale));
+  --fs-name:calc(20px * var(--scale));
+
+  --pad:20px;
+  --radius:12px;
+  --tap:48px;
+  --header-h:56px;
+  --font:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--paper);
+  font-size:var(--fs-body);
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- Foco visivel ---------- */
+a,button,input,[tabindex]{outline:none;}
+a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--blue);
+  outline-offset:2px;
+  border-radius:6px;
+}
+
+/* ---------- Cabecalho ---------- */
+.app-header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--ink);
+  color:var(--paper);
+  padding:0 var(--pad);
+  padding-top:env(safe-area-inset-top);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:var(--header-h);
+}
+.app-title{
+  font-size:var(--fs-support);
+  font-weight:700;
+  letter-spacing:0.02em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.scale-ctrl{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  background:rgba(255,255,255,0.10);
+  border-radius:10px;
+  padding:3px;
+  flex:none;
+}
+.scale-ctrl button{
+  min-width:40px;
+  height:38px;
+  border:0;
+  background:transparent;
+  color:var(--paper);
+  font-family:var(--font);
+  font-weight:700;
+  border-radius:8px;
+  cursor:pointer;
+}
+.scale-ctrl button[aria-pressed="true"]{
+  background:var(--paper);
+  color:var(--ink);
+}
+.scale-ctrl button.s-minus{font-size:13px;}
+.scale-ctrl button.s-mid{font-size:15px;}
+.scale-ctrl button.s-plus{font-size:18px;}
+
+/* ---------- Trilha de dias ---------- */
+.day-trail-wrap{
+  position:sticky;
+  top:var(--header-h);
+  z-index:15;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.day-trail{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:12px var(--pad);
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+}
+.day-trail::-webkit-scrollbar{display:none;}
+.day-trail{scrollbar-width:none;}
+.chip{
+  flex:0 0 auto;
+  min-width:52px;
+  min-height:56px;
+  border:1.5px solid var(--line);
+  background:var(--paper);
+  border-radius:12px;
+  color:var(--ink);
+  font-family:var(--font);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  padding:6px 10px;
+  cursor:pointer;
+  scroll-snap-align:center;
+}
+.chip .dow{
+  font-size:calc(11px * var(--scale));
+  font-weight:700;
+  letter-spacing:0.08em;
+  color:var(--ink-soft);
+}
+.chip .dnum{font-size:calc(20px * var(--scale));font-weight:800;line-height:1;}
+.chip[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.chip[aria-selected="true"] .dow{color:rgba(255,255,255,0.8);}
+.chip.py{border-color:var(--rust);}
+.chip.py .dow{color:var(--rust);}
+.chip.py[aria-selected="true"]{background:var(--rust);border-color:var(--rust);color:#fff;}
+.chip.py[aria-selected="true"] .dow{color:rgba(255,255,255,0.85);}
+
+/* ---------- Layout principal ---------- */
+main{
+  padding:var(--pad);
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  max-width:640px;
+  margin:0 auto;
+}
+.panel{display:none;}
+.panel.active{display:block;}
+
+h1.day-title{
+  font-size:var(--fs-day);
+  font-weight:800;
+  letter-spacing:-0.02em;
+  margin:4px 0 2px;
+  line-height:1.1;
+}
+.day-name{
+  font-size:var(--fs-name);
+  font-weight:700;
+  margin:0 0 4px;
+}
+.day-name.py{color:var(--rust);}
+.day-sub{
+  font-size:var(--fs-support);
+  color:var(--ink-soft);
+  margin:0 0 18px;
+}
+
+/* ---------- Cartao de bloco ---------- */
+.block{
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  margin-bottom:12px;
+}
+.block .time{
+  font-size:var(--fs-time);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--rust);
+  margin-bottom:6px;
+}
+.block .btext{font-size:var(--fs-body);}
+
+/* ---------- Aviso ---------- */
+.aviso{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  background:var(--blue-soft);
+  border:1px solid #cdddf0;
+  border-radius:var(--radius);
+  padding:12px 14px;
+  margin-bottom:12px;
+  font-size:var(--fs-support);
+  color:var(--ink);
+}
+.aviso.warn{background:var(--rust-soft);border-color:#f2d6c6;}
+.aviso .ico{flex:none;margin-top:1px;}
+.aviso.warn .ico{color:var(--rust);}
+.aviso .ico{color:var(--blue);}
+
+/* Botao para pular de aba dentro do conteudo */
+.jump{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:var(--tap);
+  padding:0 18px;
+  margin:2px 0 12px;
+  background:var(--rust);
+  color:#fff;
+  border:0;
+  border-radius:var(--radius);
+  font-family:var(--font);
+  font-size:var(--fs-support);
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+}
+
+/* ---------- Secoes genericas ---------- */
+.section-title{
+  font-size:var(--fs-block);
+  font-weight:700;
+  margin:22px 0 10px;
+}
+.section-title:first-of-type{margin-top:6px;}
+.lead{
+  font-size:var(--fs-body);
+  color:var(--ink);
+  margin:0 0 16px;
+}
+.lead.muted{color:var(--ink-soft);font-size:var(--fs-support);}
+
+/* ---------- Cota destaque ---------- */
+.cota{
+  background:var(--rust-soft);
+  border:2px solid var(--rust);
+  border-radius:16px;
+  padding:18px 16px;
+  margin:8px 0 20px;
+}
+.cota .kicker{
+  font-size:var(--fs-time);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--rust);
+}
+.cota .big{
+  font-size:calc(34px * var(--scale));
+  font-weight:800;
+  letter-spacing:-0.02em;
+  line-height:1.05;
+  margin:4px 0 2px;
+}
+.cota .big span{font-size:var(--fs-support);font-weight:700;letter-spacing:0;}
+.cota ul{margin:12px 0 0;padding-left:18px;}
+.cota li{margin-bottom:8px;font-size:var(--fs-support);}
+
+/* ---------- Calculadora ---------- */
+.calc{
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:20px;
+}
+.calc-row{display:flex;gap:8px;margin-bottom:12px;}
+.calc-row input{
+  flex:1;
+  min-width:0;
+  min-height:var(--tap);
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  padding:0 14px;
+  font-family:var(--font);
+  font-size:var(--fs-body);
+  background:var(--paper);
+  color:var(--ink);
+}
+.calc-row button{
+  flex:none;
+  min-width:var(--tap);
+  min-height:var(--tap);
+  border:0;
+  background:var(--ink);
+  color:#fff;
+  border-radius:10px;
+  font-size:calc(22px * var(--scale));
+  font-weight:700;
+  cursor:pointer;
+}
+.who{display:flex;gap:8px;margin-bottom:14px;}
+.who button{
+  flex:1;
+  min-width:0;
+  min-height:var(--tap);
+  border:1.5px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:10px;
+  font-family:var(--font);
+  font-size:var(--fs-support);
+  font-weight:700;
+  cursor:pointer;
+}
+.who button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);}
+.bar{
+  height:14px;
+  background:#e6ded0;
+  border-radius:8px;
+  overflow:hidden;
+  margin:4px 0 8px;
+}
+.bar > i{
+  display:block;
+  height:100%;
+  width:0%;
+  background:var(--green);
+  border-radius:8px;
+  transition:width 150ms ease;
+}
+.bar.over > i{background:var(--rust);}
+.calc-stat{display:flex;justify-content:space-between;font-size:var(--fs-support);font-weight:700;margin-bottom:2px;}
+.calc-note{font-size:var(--fs-support);color:var(--ink-soft);margin-top:6px;}
+.calc-note.alert{color:var(--rust);font-weight:700;}
+.gastos{list-style:none;margin:12px 0 0;padding:0;}
+.gastos li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 0;
+  border-top:1px solid var(--line);
+  font-size:var(--fs-support);
+}
+.gastos li button{
+  min-width:40px;min-height:40px;border:0;background:transparent;color:var(--ink-soft);
+  font-size:20px;cursor:pointer;border-radius:8px;
+}
+
+/* ---------- Acordeao (Extras) ---------- */
+.acc{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:10px;background:var(--paper);}
+.acc > button.acc-head{
+  width:100%;
+  min-height:var(--tap);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 16px;
+  background:var(--cream);
+  border:0;
+  font-family:var(--font);
+  font-size:var(--fs-block);
+  font-weight:700;
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+}
+.acc-head.py{color:var(--rust);}
+.acc-head .caret{flex:none;transition:transform 150ms ease;}
+.acc[open-state="1"] .acc-head .caret{transform:rotate(180deg);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height 150ms ease;}
+.acc[open-state="1"] .acc-body{max-height:2400px;}
+.acc-body-inner{padding:4px 16px 8px;}
+.item{padding:12px 0;border-top:1px solid var(--line);}
+.item:first-child{border-top:0;}
+.item .iname{font-weight:700;font-size:var(--fs-body);}
+.item .idesc{font-size:var(--fs-support);color:var(--ink-soft);margin-top:2px;}
+
+/* ---------- Checklist ---------- */
+.check-group{margin-bottom:8px;}
+.check-item{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  min-height:var(--tap);
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--paper);
+  margin-bottom:8px;
+  cursor:pointer;
+}
+.check-item input{
+  flex:none;
+  width:26px;height:26px;
+  margin-top:1px;
+  accent-color:var(--green);
+  cursor:pointer;
+}
+.check-item span{font-size:var(--fs-body);}
+.check-item.done span{color:var(--ink-soft);text-decoration:line-through;}
+
+/* ---------- Contatos ---------- */
+.contact{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  margin-bottom:12px;
+  background:var(--paper);
+}
+.contact .cname{font-size:var(--fs-block);font-weight:700;}
+.contact .caddr{font-size:var(--fs-support);color:var(--ink-soft);margin:4px 0 12px;}
+.contact .actions{display:flex;gap:10px;}
+.contact .actions a{
+  flex:1;
+  min-height:var(--tap);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-radius:10px;
+  font-size:var(--fs-support);
+  font-weight:700;
+  text-decoration:none;
+}
+.contact .actions .call{background:var(--green);color:#fff;}
+.contact .actions .map{background:var(--blue-soft);color:var(--blue);border:1px solid #cdddf0;}
+
+.voo-card{
+  border:2px solid var(--ink);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:16px;
+  background:var(--ink);
+  color:#fff;
+}
+.voo-card .kicker{font-size:var(--fs-time);text-transform:uppercase;letter-spacing:0.1em;color:#c7d0dd;font-weight:700;}
+.voo-card .code{font-size:calc(30px * var(--scale));font-weight:800;letter-spacing:0.06em;margin:2px 0 12px;}
+.leg{padding:10px 0;border-top:1px solid rgba(255,255,255,0.15);font-size:var(--fs-support);}
+.leg:first-of-type{border-top:0;}
+.leg .lt{font-weight:700;color:#fff;}
+.leg .ld{color:#c7d0dd;}
+
+.footnote{
+  font-size:var(--fs-support);
+  color:var(--ink-soft);
+  border-top:1px solid var(--line);
+  margin-top:20px;
+  padding-top:14px;
+}
+
+/* ---------- Barra de abas ---------- */
+.tabbar{
+  position:fixed;
+  left:0;right:0;bottom:0;
+  z-index:25;
+  display:flex;
+  background:var(--paper);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tabbar button{
+  flex:1;
+  min-height:var(--tap);
+  padding:8px 2px;
+  border:0;
+  background:transparent;
+  color:var(--ink-soft);
+  font-family:var(--font);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  cursor:pointer;
+}
+.tabbar button .tlabel{font-size:11px;font-weight:700;letter-spacing:0.01em;}
+.tabbar button svg{width:22px;height:22px;}
+.tabbar button[aria-current="true"]{color:var(--rust);}
+
+/* ---------- Movimento ---------- */
+.panel.active{animation:fade 150ms ease;}
+@keyframes fade{from{opacity:0.4;}to{opacity:1;}}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+
+@media (max-width:340px){
+  .tabbar button .tlabel{font-size:10px;}
+}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="app-title">Foz do Iguaçu · ago 2026</div>
+  <div class="scale-ctrl" role="group" aria-label="Tamanho da letra">
+    <button type="button" class="s-minus" data-scale="0" aria-pressed="false" aria-label="Diminuir letra">A−</button>
+    <button type="button" class="s-mid" data-scale="1" aria-pressed="true" aria-label="Letra padrão">A</button>
+    <button type="button" class="s-plus" data-scale="2" aria-pressed="false" aria-label="Aumentar letra">A+</button>
+  </div>
+</header>
+
+<div class="day-trail-wrap" id="trailWrap">
+  <div class="day-trail" id="dayTrail" role="tablist" aria-label="Dias da viagem"></div>
+</div>
+
+<main id="main">
+  <section class="panel" id="panel-dias" role="tabpanel" aria-label="Dias"></section>
+  <section class="panel" id="panel-paraguai" role="tabpanel" aria-label="Paraguai"></section>
+  <section class="panel" id="panel-extras" role="tabpanel" aria-label="Extras"></section>
+  <section class="panel" id="panel-lista" role="tabpanel" aria-label="Lista"></section>
+  <section class="panel" id="panel-contatos" role="tabpanel" aria-label="Contatos"></section>
+</main>
+
+<nav class="tabbar" id="tabbar" aria-label="Navegação principal"></nav>
+
+<script>
+"use strict";
+
+/* ============================================================
+   Armazenamento com fallback silencioso para memoria
+   ============================================================ */
+var mem = {};
+var store = {
+  get: function (k) {
+    try { var v = localStorage.getItem(k); return v === null ? undefined : v; }
+    catch (e) { return mem[k]; }
+  },
+  set: function (k, v) {
+    try { localStorage.setItem(k, v); }
+    catch (e) { mem[k] = v; }
+  }
+};
+
+/* ============================================================
+   Dados
+   ============================================================ */
+var DATA = {
+  flights: {
+    code: "UVQOZS",
+    airline: "LATAM",
+    ida: [
+      { t: "07:10 → 08:50", d: "BSB Brasília para CGH São Paulo · voo LA3321" },
+      { t: "Conexão 45 min", d: "" },
+      { t: "09:35 → 10:35", d: "CGH São Paulo para CWB Curitiba · voo LA3060" },
+      { t: "Conexão 45 min", d: "" },
+      { t: "11:20 → 12:30", d: "CWB Curitiba para IGU Foz do Iguaçu · voo LA9018" }
+    ],
+    volta: [
+      { t: "17:15 → 19:15", d: "IGU Foz do Iguaçu para BSB Brasília · voo LA3461, direto" }
+    ]
+  },
+
+  days: [
+    {
+      id: "d7", dow: "SEX", num: 7, py: false,
+      title: "Sexta 7", name: "Chegada", sub: "Dia de viagem, não marcar nada.",
+      blocks: [
+        { time: "Madrugada", text: "Acordar por volta das 4h30. Voo às 7h10, com duas conexões." },
+        { time: "12:30", text: "Chegada em Foz, Uber até o hotel. Check-in, banho e descanso. Almoçar algo leve." },
+        { time: "Noite", text: "Jantar no Bendito. Comida brasileira, no Centro, aberto até meia-noite." }
+      ],
+      avisos: [
+        { warn: true, text: "As conexões são de 45 minutos, é apertado. Levar remédios e itens essenciais na bagagem de mão." }
+      ]
+    },
+    {
+      id: "d8", dow: "SÁB", num: 8, py: false,
+      title: "Sábado 8", name: "Cataratas e Parque das Aves", sub: "Caminhada moderada, tudo plano e com passarela.",
+      blocks: [
+        { time: "Manhã cedo", text: "Cataratas do lado brasileiro. Chegar na abertura do parque para pegar menos fila. É a trilha panorâmica, com vista do conjunto todo. Resolve em uma manhã. Almoçar na saída." },
+        { time: "Tarde", text: "Parque das Aves. Em frente à entrada das Cataratas. Cerca de 1h30, terreno plano." },
+        { time: "Noite", text: "Jantar italiano. BONA ou La Toscana." }
+      ],
+      avisos: [
+        { warn: false, text: "A La Toscana só abre à noite, das 18h às 23h." }
+      ]
+    },
+    {
+      id: "d9", dow: "DOM", num: 9, py: false,
+      title: "Domingo 9", name: "Dia leve", sub: "Descanso antes do dia de compras.",
+      blocks: [
+        { time: "Manhã", text: "Sem compromisso. Dormir até mais tarde e aproveitar o hotel." },
+        { time: "Fim da tarde", text: "Marco das Três Fronteiras. Pôr do sol sobre o encontro dos rios, com Brasil, Argentina e Paraguai à vista." },
+        { time: "Noite", text: "Bar com música ao vivo. Ibiza Deck Bar ou Capitão Bar, os dois na Avenida Jorge Schimmelpfeng." }
+      ],
+      avisos: [
+        { warn: false, text: "O Ibiza Deck Bar fecha às terças. Indo no domingo, tudo certo." }
+      ]
+    },
+    {
+      id: "d10", dow: "SEG", num: 10, py: true,
+      title: "Segunda 10", name: "Paraguai", sub: "Compras em Ciudad del Este. Único dia fora do Brasil.",
+      blocks: [
+        { time: "07:30", text: "Transfer sai do hotel. Transporte contratado, que busca no hotel e tem horário marcado de volta. Reservar com antecedência." },
+        { time: "Manhã", text: "Começar pelas lojas grandes. Shopping China, Shopping Paris, Monalisa e similares. Deixar as prioridades para o começo do dia, enquanto está vazio." },
+        { time: "Até 16h", text: "Encerrar as compras. A maioria das lojas fecha entre 16h e 17h. Quem sai no horário do fechamento pega o pior trânsito na Ponte da Amizade." }
+      ],
+      avisos: [],
+      jump: { tab: "paraguai", label: "Cota, calculadora e regras" }
+    },
+    {
+      id: "d11", dow: "TER", num: 11, py: false,
+      title: "Terça 11", name: "Dia coringa", sub: "Guardado de propósito.",
+      blocks: [
+        { time: "Dia", text: "Livre ou segunda ida ao Paraguai. Se faltou comprar algo, ou se algum produto veio com problema, é neste dia que dá para resolver. Terça é dia útil e o comércio funciona normal." },
+        { time: "20:30", text: "Rafain Churrascaria Show. Jantar em rodízio com show de danças latino-americanas. Reservar antes." }
+      ],
+      avisos: []
+    },
+    {
+      id: "d12", dow: "QUA", num: 12, py: false,
+      title: "Quarta 12", name: "Volta para casa", sub: "Voo às 17:15, direto para Brasília.",
+      blocks: [
+        { time: "Manhã", text: "Livre, sem pressa." },
+        { time: "12:00", text: "Checkout, deixar as malas no hotel." },
+        { time: "15:00", text: "Sair para o aeroporto. Fica na Avenida das Cataratas, perto da cidade. Uber resolve." }
+      ],
+      avisos: [
+        { warn: true, text: "As compras do Paraguai viram peso e volume na volta. Conferir no aplicativo da LATAM quantas peças e quantos quilos estão inclusos. Bagagem extra comprada antes sai mais barato que no balcão." }
+      ]
+    }
+  ],
+
+  paraguai: {
+    porque: "O comércio de Ciudad del Este funciona de segunda a sábado, e no domingo a maior parte fecha. Dia de semana tem bem menos movimento que fim de semana. Indo na segunda ainda sobra a terça, caso falte comprar algo ou precise trocar um produto.",
+    roteiro: [
+      { time: "07:30", text: "Transfer sai do hotel. Transporte contratado, que busca no hotel e tem horário marcado de volta. Reservar com antecedência." },
+      { time: "Manhã", text: "Começar pelas lojas grandes. Shopping China, Shopping Paris, Monalisa e similares. Deixar as prioridades para o começo do dia, enquanto está vazio." },
+      { time: "Até 16h", text: "Encerrar as compras. A maioria das lojas fecha entre 16h e 17h. Quem sai no horário do fechamento pega o pior trânsito na Ponte da Amizade." }
+    ],
+    cota: [
+      "US$ 500 livres de imposto por pessoa, entrando por via terrestre.",
+      "50% de imposto sobre tudo o que passar da cota.",
+      "A cota é individual e não pode ser somada. Os dois juntos têm US$ 1.000, mas não dá para juntar as duas cotas para cobrir um único produto caro.",
+      "Vale a cota de via terrestre, porque a entrada no Brasil é pela Ponte da Amizade. O voo de volta depois não muda nada."
+    ],
+    bolsa: [
+      "Documento com foto em bom estado para cada um.",
+      "Dólares em espécie, porque os preços são cotados em dólar.",
+      "Sacola resistente."
+    ]
+  },
+
+  extras: [
+    {
+      cat: "Foz, pouca caminhada", py: false, items: [
+        { n: "Templo Budista Chen Tien", d: "Estátuas grandes e jardim." },
+        { n: "Mesquita Omar Ibn Al-Khattab", d: "Aberta à visitação, próxima ao centro." },
+        { n: "Catedral Nossa Senhora de Guadalupe", d: "Um dos prédios mais imponentes da cidade e pouco visitado." },
+        { n: "Itaipu, visita Panorâmica", d: "De ônibus, com paradas em mirantes. Quase tudo sentado." },
+        { n: "Passeio de barco Kattamaram", d: "Pôr do sol no rio, passando pelas três pontes. Saída por volta das 17h, cerca de 2h." }
+      ]
+    },
+    {
+      cat: "Foz, caminhada moderada", py: false, items: [
+        { n: "AquaFoz", d: "Aquário, a poucos metros da entrada das Cataratas." },
+        { n: "Dreams Park Show", d: "Museu de Cera, Vale dos Dinossauros, Ice Bar e Maravilhas do Mundo, na Avenida das Cataratas." },
+        { n: "Cataratas do lado argentino", d: "Mais impressionante que o brasileiro, mas é dia inteiro e bem mais cansativo." }
+      ]
+    },
+    {
+      cat: "Paraguai, fora da zona comercial", py: true, items: [
+        { n: "Saltos del Monday", d: "Cachoeiras cercadas de mata nativa." },
+        { n: "Itaipu pelo lado paraguaio", d: "Com o Museu da Terra Guarani no complexo." },
+        { n: "Catedral San Blas", d: "No centro." },
+        { n: "Lago de la República", d: "Área verde com pista de caminhada." }
+      ],
+      aviso: "Sair da zona comercial significa sair do trajeto do transfer. Combinar com a operadora antes, porque o transporte tem horário fixo de volta e não vai esperar."
+    }
+  ],
+  chuva: "Se o dia amanhecer chuvoso: as Cataratas continuam valendo a pena com capa de chuva. O Marco das Três Fronteiras perde a graça sem o pôr do sol. Alternativas cobertas: AquaFoz, Dreams Park Show, os templos, ou antecipar o dia de compras.",
+
+  lista: [
+    {
+      grupo: "Reservar com antecedência", pre: "r", itens: [
+        "Hotel no Centro de Foz (região da Avenida Jorge Schimmelpfeng ou Rua Marechal Deodoro)",
+        "Transfer de compras para o Paraguai (segunda 10, saída por volta das 7h30)",
+        "Ingresso das Cataratas e do Parque das Aves (online evita fila)",
+        "Rafain Churrascaria Show (terça 11)",
+        "Bagagem extra na LATAM, se necessário"
+      ]
+    },
+    {
+      grupo: "Confirmar antes de ir", pre: "c", itens: [
+        "Regras atuais da cota no site da Receita Federal",
+        "Qual documento é exigido na travessia da ponte",
+        "Se há feriado paraguaio nos dias 10 e 11 de agosto",
+        "Diferença de fuso horário entre Brasil e Paraguai",
+        "Horário de funcionamento de cada passeio"
+      ]
+    },
+    {
+      grupo: "Levar na mala", pre: "m", itens: [
+        "Documento com foto de cada um, em bom estado",
+        "Dólares em espécie para o Paraguai",
+        "Remédios de uso contínuo na bagagem de mão",
+        "Casaco (agosto é inverno em Foz)",
+        "Sapato confortável para caminhar",
+        "Sacola resistente para as compras",
+        "Carregador de celular"
+      ]
+    }
+  ],
+
+  contatos: [
+    { n: "Bendito", a: "Rua Marechal Deodoro, 816, Centro", t: "+55 45 3029-7373" },
+    { n: "BONA Gastronomia Italiana", a: "Rua Almirante Barroso, 883, Centro", t: "+55 45 99924-7162" },
+    { n: "La Toscana", a: "Rua Marechal Floriano Peixoto, 799, Centro", t: "+55 45 99144-6805" },
+    { n: "Rafain Churrascaria Show", a: "Avenida das Cataratas, 1749, Yolanda", t: "+55 45 3523-1177" },
+    { n: "Capitão Bar", a: "Avenida Jorge Schimmelpfeng, 288, Centro", t: "+55 45 99962-0400" },
+    { n: "Ibiza Deck Bar", a: "Avenida Jorge Schimmelpfeng, 372, Centro", t: "+55 45 98836-7085" }
+  ]
+};
+
+var TABS = [
+  { id: "dias", label: "Dias" },
+  { id: "paraguai", label: "Paraguai" },
+  { id: "extras", label: "Extras" },
+  { id: "lista", label: "Lista" },
+  { id: "contatos", label: "Contatos" }
+];
+
+var ICONS = {
+  dias: '<path d="M4 5.5h16a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1zM3 10h18M8 3.5v3M16 3.5v3"/>',
+  paraguai: '<path d="M6.5 8h11l-1 11.5H7.5L6.5 8zM9.5 8V6.2a2.5 2.5 0 0 1 5 0V8"/>',
+  extras: '<circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8 4.8-2z"/>',
+  lista: '<path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10"/><path d="M4 6.2l1.2 1.2L7.4 5.2M4 11.7l1.2 1.2 2.2-2.2M4 17.2l1.2 1.2 2.2-2.2"/>',
+  contatos: '<path d="M6 3.5h3.2l1.6 4-2.2 1.5a11.5 11.5 0 0 0 4.9 4.9l1.5-2.2 4 1.6V17a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4 5.5a2 2 0 0 1 2-2z"/>'
+};
+
+function tabSvg(id) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[id] + '</svg>';
+}
+
+var INFO_SVG = '<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="7.6" r="0.4" fill="currentColor" stroke="none"/></svg>';
+
+/* ============================================================
+   Estado
+   ============================================================ */
+var state = {
+  tab: "dias",
+  day: "d7",
+  scale: 1,
+  checklist: {},
+  gastos: [],
+  pessoas: 2
+};
+
+var SCALE_VALUES = [1, 1.15, 1.35];
+
+function loadState() {
+  var s = store.get("foz:scale");
+  if (s !== undefined && [0, 1, 2].indexOf(parseInt(s, 10)) !== -1) state.scale = parseInt(s, 10);
+  try { var c = store.get("foz:checklist"); if (c) state.checklist = JSON.parse(c) || {}; } catch (e) { state.checklist = {}; }
+  try { var g = store.get("foz:gastos"); if (g) state.gastos = JSON.parse(g) || []; } catch (e) { state.gastos = []; }
+  var p = store.get("foz:pessoas");
+  if (p !== undefined && (p === "1" || p === "2")) state.pessoas = parseInt(p, 10);
+  var t = store.get("foz:tab");
+  if (t && TABS.map(function (x) { return x.id; }).indexOf(t) !== -1) state.tab = t;
+}
+
+/* ============================================================
+   Data de hoje e dia padrao
+   ============================================================ */
+function getToday() {
+  var override = new URLSearchParams(location.search).get("date");
+  if (override && /^\d{4}-\d{2}-\d{2}$/.test(override)) {
+    return new Date(override + "T12:00:00");
+  }
+  return new Date();
+}
+function pickDefaultDay() {
+  var d = getToday();
+  var y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+  if (y === 2026 && m === 8 && day >= 7 && day <= 12) return "d" + day;
+  return "d7";
+}
+
+/* ============================================================
+   Helpers de render
+   ============================================================ */
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function mapUrl(name, addr) {
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " " + addr);
+}
+function telUrl(t) {
+  return "tel:" + t.replace(/[^\d+]/g, "");
+}
+
+/* ============================================================
+   Trilha de dias
+   ============================================================ */
+function renderTrail() {
+  var trail = document.getElementById("dayTrail");
+  trail.innerHTML = DATA.days.map(function (d) {
+    var sel = d.id === state.day ? "true" : "false";
+    return '<button type="button" class="chip' + (d.py ? " py" : "") + '" role="tab" ' +
+      'aria-selected="' + sel + '" data-day="' + d.id + '" ' +
+      'aria-label="' + esc(d.title) + ', ' + esc(d.name) + '">' +
+      '<span class="dow">' + esc(d.dow) + '</span>' +
+      '<span class="dnum">' + d.num + '</span>' +
+      '</button>';
+  }).join("");
+  var active = trail.querySelector('[data-day="' + state.day + '"]');
+  if (active && active.scrollIntoView) {
+    try { active.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {}
+  }
+}
+
+/* ============================================================
+   Aba Dias
+   ============================================================ */
+function renderDias() {
+  var d = DATA.days.filter(function (x) { return x.id === state.day; })[0] || DATA.days[0];
+  var html = "";
+  html += '<h1 class="day-title">' + esc(d.title) + '</h1>';
+  html += '<p class="day-name' + (d.py ? " py" : "") + '">' + esc(d.name) + '</p>';
+  html += '<p class="day-sub">' + esc(d.sub) + '</p>';
+
+  d.blocks.forEach(function (b) {
+    html += '<div class="block"><div class="time">' + esc(b.time) + '</div>' +
+      '<div class="btext">' + esc(b.text) + '</div></div>';
+  });
+
+  if (d.jump) {
+    html += '<button type="button" class="jump" data-jump="' + d.jump.tab + '">' +
+      esc(d.jump.label) + ' <span aria-hidden="true">›</span></button>';
+  }
+
+  d.avisos.forEach(function (a) {
+    html += aviso(a.text, a.warn);
+  });
+
+  document.getElementById("panel-dias").innerHTML = html;
+}
+
+function aviso(text, warn) {
+  return '<div class="aviso' + (warn ? " warn" : "") + '">' + INFO_SVG +
+    '<div>' + esc(text) + '</div></div>';
+}
+
+/* ============================================================
+   Aba Paraguai
+   ============================================================ */
+function renderParaguai() {
+  var p = DATA.paraguai;
+  var html = "";
+  html += '<h1 class="day-title">Paraguai</h1>';
+  html += '<p class="day-name py">Ciudad del Este</p>';
+  html += '<p class="day-sub">Segunda 10, dia de compras.</p>';
+
+  html += '<h2 class="section-title">Por que segunda-feira</h2>';
+  html += '<p class="lead">' + esc(p.porque) + '</p>';
+
+  html += '<h2 class="section-title">Roteiro do dia</h2>';
+  p.roteiro.forEach(function (b) {
+    html += '<div class="block"><div class="time">' + esc(b.time) + '</div>' +
+      '<div class="btext">' + esc(b.text) + '</div></div>';
+  });
+
+  html += '<div class="cota">' +
+    '<div class="kicker">Cota de compras</div>' +
+    '<div class="big">US$ 500 <span>por pessoa</span></div>' +
+    '<ul>' + p.cota.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' +
+    '</div>';
+
+  html += '<h2 class="section-title">Calculadora de gastos</h2>';
+  html += renderCalc();
+
+  html += '<h2 class="section-title">Levar na bolsa</h2>';
+  html += '<div class="acc" open-state="1"><div class="acc-body"><div class="acc-body-inner">' +
+    p.bolsa.map(function (b) { return '<div class="item"><div class="iname">' + esc(b) + '</div></div>'; }).join("") +
+    '</div></div></div>';
+
+  document.getElementById("panel-paraguai").innerHTML = html;
+  bindCalc();
+}
+
+function renderCalc() {
+  return '<div class="calc">' +
+    '<div class="who" role="group" aria-label="Quantas pessoas">' +
+    '<button type="button" data-pessoas="1" aria-pressed="' + (state.pessoas === 1) + '">1 pessoa · US$ 500</button>' +
+    '<button type="button" data-pessoas="2" aria-pressed="' + (state.pessoas === 2) + '">2 pessoas · US$ 1.000</button>' +
+    '</div>' +
+    '<div class="calc-row">' +
+    '<input type="number" inputmode="decimal" min="0" step="1" id="calcInput" placeholder="Valor em dólar" aria-label="Valor em dólar">' +
+    '<button type="button" id="calcAdd" aria-label="Adicionar valor">+</button>' +
+    '</div>' +
+    '<div class="calc-stat"><span>Total</span><span id="calcTotal">US$ 0</span></div>' +
+    '<div class="bar" id="calcBar"><i></i></div>' +
+    '<div class="calc-note" id="calcNote"></div>' +
+    '<ul class="gastos" id="calcList"></ul>' +
+    '</div>';
+}
+
+function calcLimit() { return state.pessoas * 500; }
+
+function updateCalc() {
+  var total = state.gastos.reduce(function (a, b) { return a + b; }, 0);
+  var limit = calcLimit();
+  var pct = limit > 0 ? Math.min(100, (total / limit) * 100) : 0;
+  var totalEl = document.getElementById("calcTotal");
+  var barEl = document.getElementById("calcBar");
+  var noteEl = document.getElementById("calcNote");
+  var listEl = document.getElementById("calcList");
+  if (!totalEl) return;
+
+  totalEl.textContent = "US$ " + fmt(total);
+  barEl.querySelector("i").style.width = pct + "%";
+  var over = total > limit;
+  barEl.className = "bar" + (over ? " over" : "");
+
+  if (over) {
+    var excedente = total - limit;
+    var imposto = excedente * 0.5;
+    noteEl.className = "calc-note alert";
+    noteEl.textContent = "Passou da cota em US$ " + fmt(excedente) + ". Imposto estimado: US$ " + fmt(imposto) + " (50% do excedente). Lembrar: a cota é individual e não soma entre as pessoas.";
+  } else {
+    noteEl.className = "calc-note";
+    noteEl.textContent = "Falta US$ " + fmt(limit - total) + " para a cota" + (state.pessoas === 2 ? " somada dos dois." : ".");
+  }
+
+  listEl.innerHTML = state.gastos.map(function (v, i) {
+    return '<li><span>US$ ' + fmt(v) + '</span>' +
+      '<button type="button" data-del="' + i + '" aria-label="Remover valor">×</button></li>';
+  }).join("");
+}
+
+function fmt(n) {
+  return (Math.round(n * 100) / 100).toLocaleString("pt-BR");
+}
+
+function bindCalc() {
+  var input = document.getElementById("calcInput");
+  var add = document.getElementById("calcAdd");
+  var list = document.getElementById("calcList");
+  if (!add) return;
+
+  function addValue() {
+    var v = parseFloat(String(input.value).replace(",", "."));
+    if (!isNaN(v) && v > 0) {
+      state.gastos.push(v);
+      store.set("foz:gastos", JSON.stringify(state.gastos));
+      input.value = "";
+      updateCalc();
+    }
+    input.focus();
+  }
+  add.addEventListener("click", addValue);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addValue(); } });
+  list.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-del]");
+    if (b) {
+      state.gastos.splice(parseInt(b.getAttribute("data-del"), 10), 1);
+      store.set("foz:gastos", JSON.stringify(state.gastos));
+      updateCalc();
+    }
+  });
+  document.querySelectorAll("[data-pessoas]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.pessoas = parseInt(btn.getAttribute("data-pessoas"), 10);
+      store.set("foz:pessoas", String(state.pessoas));
+      document.querySelectorAll("[data-pessoas]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      updateCalc();
+    });
+  });
+  updateCalc();
+}
+
+/* ============================================================
+   Aba Extras
+   ============================================================ */
+function renderExtras() {
+  var html = '<h1 class="day-title">Extras</h1>';
+  html += '<p class="day-sub">Plano B e o que fazer se sobrar tempo.</p>';
+
+  DATA.extras.forEach(function (cat, idx) {
+    var open = idx === 0 ? "1" : "0";
+    html += '<div class="acc" open-state="' + open + '">' +
+      '<button type="button" class="acc-head' + (cat.py ? " py" : "") + '" aria-expanded="' + (open === "1") + '">' +
+      '<span>' + esc(cat.cat) + '</span>' +
+      '<svg class="caret" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '</button>' +
+      '<div class="acc-body"><div class="acc-body-inner">';
+    cat.items.forEach(function (it) {
+      html += '<div class="item"><div class="iname">' + esc(it.n) + '</div>' +
+        '<div class="idesc">' + esc(it.d) + '</div></div>';
+    });
+    if (cat.aviso) html += aviso(cat.aviso, false);
+    html += '</div></div></div>';
+  });
+
+  html += '<h2 class="section-title">Se o dia amanhecer chuvoso</h2>';
+  html += aviso(DATA.chuva.replace(/^Se o dia amanhecer chuvoso:\s*/, ""), false);
+
+  document.getElementById("panel-extras").innerHTML = html;
+  bindAccordions("panel-extras");
+}
+
+function bindAccordions(panelId) {
+  var panel = document.getElementById(panelId);
+  panel.querySelectorAll(".acc-head").forEach(function (head) {
+    head.addEventListener("click", function () {
+      var acc = head.closest(".acc");
+      var open = acc.getAttribute("open-state") === "1";
+      acc.setAttribute("open-state", open ? "0" : "1");
+      head.setAttribute("aria-expanded", open ? "false" : "true");
+    });
+  });
+}
+
+/* ============================================================
+   Aba Lista
+   ============================================================ */
+function renderLista() {
+  var html = '<h1 class="day-title">Lista</h1>';
+  html += '<p class="day-sub">Reservas, confirmações e mala. O estado fica salvo.</p>';
+
+  DATA.lista.forEach(function (g) {
+    html += '<h2 class="section-title">' + esc(g.grupo) + '</h2>';
+    html += '<div class="check-group">';
+    g.itens.forEach(function (item, i) {
+      var id = g.pre + i;
+      var done = state.checklist[id] === true;
+      html += '<label class="check-item' + (done ? " done" : "") + '" data-id="' + id + '">' +
+        '<input type="checkbox"' + (done ? " checked" : "") + '>' +
+        '<span>' + esc(item) + '</span></label>';
+    });
+    html += '</div>';
+  });
+
+  document.getElementById("panel-lista").innerHTML = html;
+  bindChecklist();
+}
+
+function bindChecklist() {
+  document.querySelectorAll("#panel-lista .check-item").forEach(function (label) {
+    var input = label.querySelector("input");
+    input.addEventListener("change", function () {
+      var id = label.getAttribute("data-id");
+      state.checklist[id] = input.checked;
+      label.classList.toggle("done", input.checked);
+      store.set("foz:checklist", JSON.stringify(state.checklist));
+    });
+  });
+}
+
+/* ============================================================
+   Aba Contatos
+   ============================================================ */
+function renderContatos() {
+  var f = DATA.flights;
+  var html = '<h1 class="day-title">Contatos</h1>';
+  html += '<p class="day-sub">Toque para ligar ou abrir no mapa.</p>';
+
+  html += '<div class="voo-card">' +
+    '<div class="kicker">' + esc(f.airline) + ' · código de reserva</div>' +
+    '<div class="code">' + esc(f.code) + '</div>';
+  html += '<div class="leg"><span class="lt">Ida · sexta 7 de agosto</span></div>';
+  f.ida.forEach(function (l) {
+    html += '<div class="leg"><span class="lt">' + esc(l.t) + '</span>' + (l.d ? ' <span class="ld">' + esc(l.d) + '</span>' : "") + '</div>';
+  });
+  html += '<div class="leg"><span class="lt">Volta · quarta 12 de agosto</span></div>';
+  f.volta.forEach(function (l) {
+    html += '<div class="leg"><span class="lt">' + esc(l.t) + '</span>' + (l.d ? ' <span class="ld">' + esc(l.d) + '</span>' : "") + '</div>';
+  });
+  html += '</div>';
+  html += aviso("As conexões da ida são de 45 minutos, é apertado. Levar remédios e itens essenciais na bagagem de mão.", true);
+
+  DATA.contatos.forEach(function (c) {
+    html += '<div class="contact">' +
+      '<div class="cname">' + esc(c.n) + '</div>' +
+      '<div class="caddr">' + esc(c.a) + '</div>' +
+      '<div class="actions">' +
+      '<a class="call" href="' + esc(telUrl(c.t)) + '">Ligar</a>' +
+      '<a class="map" href="' + esc(mapUrl(c.n, c.a)) + '" target="_blank" rel="noopener">Ver no mapa</a>' +
+      '</div></div>';
+  });
+
+  html += '<p class="footnote">Horários de restaurantes e passeios podem ter mudado. Confirmar por telefone ou no mapa antes de cada saída.</p>';
+
+  document.getElementById("panel-contatos").innerHTML = html;
+}
+
+/* ============================================================
+   Abas / roteamento
+   ============================================================ */
+function renderTabbar() {
+  var bar = document.getElementById("tabbar");
+  bar.innerHTML = TABS.map(function (t) {
+    return '<button type="button" data-tab="' + t.id + '" aria-current="' + (t.id === state.tab ? "true" : "false") + '">' +
+      tabSvg(t.id) + '<span class="tlabel">' + esc(t.label) + '</span></button>';
+  }).join("");
+}
+
+function setTab(tab, fromHash) {
+  if (TABS.map(function (t) { return t.id; }).indexOf(tab) === -1) tab = "dias";
+  state.tab = tab;
+  store.set("foz:tab", tab);
+
+  TABS.forEach(function (t) {
+    document.getElementById("panel-" + t.id).classList.toggle("active", t.id === tab);
+  });
+  document.querySelectorAll("#tabbar button").forEach(function (b) {
+    b.setAttribute("aria-current", b.getAttribute("data-tab") === tab ? "true" : "false");
+  });
+
+  // A trilha de dias so faz sentido na aba Dias
+  document.getElementById("trailWrap").style.display = tab === "dias" ? "" : "none";
+
+  if (!fromHash && location.hash !== "#" + tab) {
+    try { history.replaceState(null, "", "#" + tab); } catch (e) {}
+  }
+  window.scrollTo(0, 0);
+}
+
+function setDay(id) {
+  state.day = id;
+  renderTrail();
+  renderDias();
+}
+
+function setScale(level) {
+  state.scale = level;
+  store.set("foz:scale", String(level));
+  document.documentElement.style.setProperty("--scale", SCALE_VALUES[level]);
+  document.querySelectorAll(".scale-ctrl button").forEach(function (b) {
+    b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-scale"), 10) === level ? "true" : "false");
+  });
+  // Reposiciona a trilha apos mudanca de tamanho
+  var active = document.querySelector('#dayTrail [data-day="' + state.day + '"]');
+  if (active && active.scrollIntoView) { try { active.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} }
+}
+
+/* ============================================================
+   Eventos
+   ============================================================ */
+function bindGlobal() {
+  document.querySelectorAll(".scale-ctrl button").forEach(function (b) {
+    b.addEventListener("click", function () { setScale(parseInt(b.getAttribute("data-scale"), 10)); });
+  });
+  document.getElementById("dayTrail").addEventListener("click", function (e) {
+    var chip = e.target.closest("[data-day]");
+    if (chip) setDay(chip.getAttribute("data-day"));
+  });
+  document.getElementById("tabbar").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tab]");
+    if (b) setTab(b.getAttribute("data-tab"));
+  });
+  document.getElementById("main").addEventListener("click", function (e) {
+    var j = e.target.closest("[data-jump]");
+    if (j) setTab(j.getAttribute("data-jump"));
+  });
+  window.addEventListener("hashchange", function () {
+    var h = location.hash.replace("#", "");
+    if (h) setTab(h, true);
+  });
+}
+
+/* ============================================================
+   Init
+   ============================================================ */
+function init() {
+  loadState();
+  state.day = pickDefaultDay();
+
+  var hash = location.hash.replace("#", "");
+  if (hash && TABS.map(function (t) { return t.id; }).indexOf(hash) !== -1) state.tab = hash;
+
+  document.documentElement.style.setProperty("--scale", SCALE_VALUES[state.scale]);
+
+  renderTabbar();
+  renderTrail();
+  renderDias();
+  renderParaguai();
+  renderExtras();
+  renderLista();
+  renderContatos();
+
+  // Aplica estado do controle de escala nos botoes
+  document.querySelectorAll(".scale-ctrl button").forEach(function (b) {
+    b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-scale"), 10) === state.scale ? "true" : "false");
+  });
+
+  bindGlobal();
+  setTab(state.tab, true);
+}
+
+document.addEventListener("DOMContentLoaded", init);
+
+/* ============================================================
+   Service worker (nao quebra o app se falhar)
+   ============================================================ */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
