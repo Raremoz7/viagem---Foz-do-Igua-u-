@@ -533,6 +533,18 @@ h1.day-title{
 .numcell b{font-weight:800;color:var(--rust);margin-right:6px;}
 .numcell .np{color:var(--ink-soft);}
 
+.vocab{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;}
+.vcell{
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:var(--fs-support);
+  min-width:0;
+}
+.vcell .vpt{color:var(--ink-soft);}
+.vcell .ves{font-weight:700;color:var(--rust);}
+
 .pick-group-title{font-size:var(--fs-block);font-weight:700;margin:20px 0 10px;}
 .pick-group-title.py{color:var(--rust);}
 
@@ -802,48 +814,75 @@ var DATA = {
 
   frases: [
     {
-      grupo: "Cumprimentar e ser educado", itens: [
-        { pt: "Bom dia", es: "Buenos días", pr: "buénos días" },
-        { pt: "Boa tarde", es: "Buenas tardes", pr: "buénas tárdes" },
-        { pt: "Tudo bem?", es: "¿Qué tal?", pr: "ke tal" },
-        { pt: "Por favor", es: "Por favor", pr: "por favór" },
-        { pt: "Obrigado / Obrigada", es: "Gracias", pr: "grásias" },
-        { pt: "Com licença, desculpe", es: "Disculpe", pr: "diskúlpe" }
+      grupo: "Conferir se o produto presta", itens: [
+        { pt: "É original mesmo, ou réplica?", es: "¿Es original de verdad o es réplica?", pr: "es orihinál de verdá o es réplica" },
+        { pt: "Vem lacrado, na caixa?", es: "¿Viene sellado, en su caja?", pr: "viéne seyádo, en su cáha" },
+        { pt: "Tem garantia? De quanto tempo?", es: "¿Tiene garantía? ¿De cuánto tiempo?", pr: "tiéne garantía? de cuánto tiémpo" },
+        { pt: "Posso testar antes de levar?", es: "¿Lo puedo probar antes de llevarlo?", pr: "lo puédo probár ántes de yevárlo" },
+        { pt: "Liga pra eu ver funcionando?", es: "¿Lo enciende para ver que funciona?", pr: "lo ensiénde pára ver ke funsióna" },
+        { pt: "Vem com todos os acessórios?", es: "¿Viene con todos los accesorios?", pr: "viéne con tódos los aksesórios" },
+        { pt: "É novo ou recondicionado?", es: "¿Es nuevo o reacondicionado?", pr: "es nuévo o reacondisionádo" }
       ]
     },
     {
-      grupo: "Perguntar o preço", itens: [
+      grupo: "Voltagem e uso no Brasil", itens: [
+        { pt: "Qual a voltagem? 110 ou 220?", es: "¿Qué voltaje es? ¿110 o 220?", pr: "ke voltáhe es? siénto-diés o dosiéntos-véinte" },
+        { pt: "É bivolt?", es: "¿Es bivolt?", pr: "es bivól" },
+        { pt: "O carregador é bivolt?", es: "¿El cargador es bivolt?", pr: "el cargadór es bivól" },
+        { pt: "Funciona no Brasil?", es: "¿Funciona en Brasil?", pr: "funsióna en brasíl" },
+        { pt: "O celular está desbloqueado?", es: "¿El celular está liberado?", pr: "el selulár está liberádo" },
+        { pt: "Tem menu em português?", es: "¿Tiene menú en portugués?", pr: "tiéne menú en portugués" }
+      ]
+    },
+    {
+      grupo: "Negociar de verdade", itens: [
+        { pt: "Qual seu melhor preço, à vista?", es: "¿Cuál es su mejor precio, en efectivo?", pr: "cual es su mehór présio, en efectívo" },
+        { pt: "Pagando em dólar, quanto fica?", es: "Pagando en dólares, ¿cuánto queda?", pr: "pagándo en dólares, cuánto kéda" },
+        { pt: "Faz um preço redondo?", es: "¿Me hace un precio redondo?", pr: "me áse un présio redóndo" },
+        { pt: "Vi mais barato na outra loja", es: "Lo vi más barato en la otra tienda", pr: "lo vi mas baráto en la ótra tiénda" },
+        { pt: "Consegue cobrir esse preço?", es: "¿Me puede igualar ese precio?", pr: "me puéde igualár ése présio" },
+        { pt: "Levo por X, fechado?", es: "¿Me lo deja en X y cerramos?", pr: "me lo déha en ékis i serrámos" },
+        { pt: "Vamos dividir a diferença", es: "Partamos la diferencia", pr: "partámos la diferénsia" },
+        { pt: "Se incluir o cabo, eu levo", es: "Si me incluye el cable, lo llevo", pr: "si me inclúye el cáble, lo yévo" },
+        { pt: "Tô levando várias coisas, ajuda no preço", es: "Estoy llevando varias cosas, ayúdeme con el precio", pr: "estói yevándo várias cósas, ayúdeme con el présio" },
+        { pt: "É minha última oferta", es: "Es mi última oferta", pr: "es mi última oférta" }
+      ]
+    },
+    {
+      grupo: "Dólar, real e guarani", itens: [
+        { pt: "O preço é em dólar ou em guarani?", es: "¿El precio es en dólares o en guaraníes?", pr: "el présio es en dólares o en guaraníes" },
+        { pt: "A quanto está o dólar hoje?", es: "¿A cuánto está el dólar hoy?", pr: "a cuánto está el dólar oi" },
+        { pt: "Aceita real? A que cotação?", es: "¿Acepta reales? ¿A qué cotización?", pr: "asépta reáles? a ke cotisasión" },
+        { pt: "No cartão tem acréscimo?", es: "¿Con tarjeta hay recargo?", pr: "con tarhéta ai recárgo" },
+        { pt: "À vista sai mais barato?", es: "¿En efectivo sale más barato?", pr: "en efectívo sále mas baráto" },
+        { pt: "Me dá o troco em dólar?", es: "¿Me da el vuelto en dólares?", pr: "me da el vuélto en dólares" }
+      ]
+    },
+    {
+      grupo: "Fechar, embalar e a nota pra alfândega", itens: [
+        { pt: "Fico com esse", es: "Me quedo con este", pr: "me kédo con éste" },
+        { pt: "Guarda pra mim que eu volto?", es: "¿Me lo guarda que vuelvo?", pr: "me lo guárda ke vuélvo" },
+        { pt: "Embala bem, é frágil", es: "Envuélvalo bien, es frágil", pr: "envuélvalo bien, es fráhil" },
+        { pt: "Me dá a nota pra alfândega", es: "Deme la factura para la aduana", pr: "déme la factúra pára la aduána" },
+        { pt: "Pode dar duas notas separadas?", es: "¿Me puede dar dos facturas separadas?", pr: "me puéde dar dos factúras separádas" },
+        { pt: "Tira da caixa pra caber na sacola?", es: "¿Le saca la caja para que entre en la bolsa?", pr: "le sáka la cáha pára ke éntre en la bólsa" }
+      ]
+    },
+    {
+      grupo: "Cortar o vendedor insistente", itens: [
+        { pt: "Agora não, obrigado", es: "Ahora no, gracias", pr: "aóra no, grásias" },
+        { pt: "Só estou dando uma olhada", es: "Solo estoy mirando", pr: "sólo estói mirándo" },
+        { pt: "Já comprei em outro lugar", es: "Ya lo compré en otro lado", pr: "ya lo compré en ótro ládo" },
+        { pt: "Não insista, por favor", es: "No insista, por favor", pr: "no insísta, por favór" },
+        { pt: "Depois eu passo aqui", es: "Después paso por acá", pr: "despué páso por acá" }
+      ]
+    },
+    {
+      grupo: "Básicas, para a mãe do Davi", itens: [
+        { pt: "Bom dia / Boa tarde", es: "Buenos días / Buenas tardes", pr: "buénos días / buénas tárdes" },
         { pt: "Quanto custa?", es: "¿Cuánto cuesta?", pr: "cuánto cuésta" },
-        { pt: "Quanto é tudo junto?", es: "¿Cuánto es todo junto?", pr: "cuánto es tódo húnto" },
-        { pt: "Tem mais barato?", es: "¿Tiene algo más barato?", pr: "tiéne álgo mas baráto" },
-        { pt: "Qual é o preço final?", es: "¿Cuál es el precio final?", pr: "cual es el présio finál" },
-        { pt: "Me mostra outro modelo?", es: "¿Me muestra otro modelo?", pr: "me muéstra ótro modélo" }
-      ]
-    },
-    {
-      grupo: "Pechinchar e pedir desconto", itens: [
         { pt: "Está muito caro", es: "Está muy caro", pr: "está mui cáro" },
-        { pt: "Pode fazer um desconto?", es: "¿Me puede hacer un descuento?", pr: "me puéde asér un descuénto" },
-        { pt: "Se eu levar dois, melhora o preço?", es: "Si llevo dos, ¿mejora el precio?", pr: "si yévo dos, mejóra el présio" },
-        { pt: "É o melhor preço?", es: "¿Es el mejor precio?", pr: "es el mejór présio" },
-        { pt: "Vou pensar", es: "Lo voy a pensar", pr: "lo voi a pensár" }
-      ]
-    },
-    {
-      grupo: "Fechar e pagar", itens: [
-        { pt: "Vou levar", es: "Me lo llevo", pr: "me lo yévo" },
-        { pt: "Aceita cartão?", es: "¿Acepta tarjeta?", pr: "asépta tarhéta" },
-        { pt: "Só tenho dólar", es: "Solo tengo dólares", pr: "sólo téngo dólares" },
-        { pt: "Aceita real?", es: "¿Acepta reales?", pr: "asépta reáles" },
-        { pt: "Pode embrulhar?", es: "¿Me lo puede envolver?", pr: "me lo puéde envolvér" },
-        { pt: "Me dá o recibo, por favor", es: "¿Me da el recibo, por favor?", pr: "me da el resíbo por favór" }
-      ]
-    },
-    {
-      grupo: "Sair sem comprar, com educação", itens: [
-        { pt: "Só estou olhando", es: "Solo estoy mirando", pr: "sólo estói mirándo" },
-        { pt: "Obrigado, vou dar uma volta", es: "Gracias, voy a dar una vuelta", pr: "grásias, voi a dar úna vuélta" },
-        { pt: "Volto depois", es: "Vuelvo después", pr: "vuélvo despué" }
+        { pt: "Obrigada", es: "Gracias", pr: "grásias" }
       ]
     }
   ],
@@ -866,13 +905,25 @@ var DATA = {
     { n: "1000", es: "mil", pr: "mil" }
   ],
 
-  dinheiro: [
-    { pt: "Dinheiro em espécie", es: "Efectivo", pr: "efectívo" },
-    { pt: "Barato", es: "Barato", pr: "baráto" },
-    { pt: "Caro", es: "Caro", pr: "cáro" },
-    { pt: "Desconto", es: "Descuento", pr: "descuénto" },
-    { pt: "Metade", es: "La mitad", pr: "la mitád" },
-    { pt: "O troco", es: "El vuelto", pr: "el vuélto" }
+  vocab: [
+    { pt: "Perfume", es: "Perfume" },
+    { pt: "Maquiagem", es: "Maquillaje" },
+    { pt: "Relógio", es: "Reloj" },
+    { pt: "Óculos de sol", es: "Lentes de sol" },
+    { pt: "Fone de ouvido", es: "Auriculares" },
+    { pt: "Caixa de som", es: "Parlante" },
+    { pt: "Carregador", es: "Cargador" },
+    { pt: "Cabo", es: "Cable" },
+    { pt: "Capinha de celular", es: "Funda" },
+    { pt: "Película de vidro", es: "Vidrio templado" },
+    { pt: "Cartão de memória", es: "Tarjeta de memoria" },
+    { pt: "Tênis", es: "Zapatillas" },
+    { pt: "Brinquedo", es: "Juguete" },
+    { pt: "Nota fiscal", es: "Factura" },
+    { pt: "Garantia", es: "Garantía" },
+    { pt: "Lacrado", es: "Sellado" },
+    { pt: "Falsificado", es: "Trucho" },
+    { pt: "Troco", es: "Vuelto" }
   ],
 
   tempo: {
@@ -1294,7 +1345,7 @@ function backBtn() {
 function renderFrases() {
   var html = backBtn();
   html += '<h1 class="day-title">Frases em espanhol</h1>';
-  html += '<p class="day-sub">Em Ciudad del Este muita gente entende português. Estas frases ajudam quando não entendem, sem depender do tradutor.</p>';
+  html += '<p class="day-sub">Muita gente em Ciudad del Este entende português. Estas são as frases específicas que resolvem quando aperta: conferir o produto, negociar de verdade, câmbio e alfândega.</p>';
 
   DATA.frases.forEach(function (g) {
     html += '<h2 class="section-title">' + esc(g.grupo) + '</h2>';
@@ -1309,23 +1360,17 @@ function renderFrases() {
     html += '</div>';
   });
 
+  html += '<h2 class="section-title">Palavras de produtos</h2>';
+  html += '<div class="vocab">' + DATA.vocab.map(function (v) {
+    return '<div class="vcell"><span class="vpt">' + esc(v.pt) + '</span><br><span class="ves">' + esc(v.es) + '</span></div>';
+  }).join("") + '</div>';
+
   html += '<h2 class="section-title">Números</h2>';
   html += '<div class="numgrid">' + DATA.numeros.map(function (x) {
     return '<div class="numcell"><b>' + esc(x.n) + '</b>' + esc(x.es) + ' <span class="np">· ' + esc(x.pr) + '</span></div>';
   }).join("") + '</div>';
 
-  html += '<h2 class="section-title">Dinheiro</h2>';
-  html += '<div class="phrase-group">';
-  DATA.dinheiro.forEach(function (f) {
-    html += '<div class="phrase">' +
-      '<div class="p-pt">' + esc(f.pt) + '</div>' +
-      '<div class="p-es">' + esc(f.es) + '</div>' +
-      '<div class="p-pr">fala: ' + esc(f.pr) + '</div>' +
-      '</div>';
-  });
-  html += '</div>';
-
-  html += '<p class="footnote">A pronúncia é aproximada, só para arriscar falar. O importante é ser entendido, não o sotaque.</p>';
+  html += '<p class="footnote">A pronúncia é aproximada, só para arriscar falar. Em Ciudad del Este muitos preços vêm em dólar, mas alguns em guarani: confirme sempre a moeda antes de fechar.</p>';
   document.getElementById("panel-frases").innerHTML = html;
 }
 
