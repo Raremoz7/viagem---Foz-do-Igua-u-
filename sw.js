@@ -1,5 +1,5 @@
 /* Service worker minimo, cache-first, escopo relativo ao subdiretorio do Pages. */
-var CACHE = 'foz-v5';
+var CACHE = 'foz-v6';
 var ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', function (e) {
