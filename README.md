@@ -24,6 +24,6 @@ Para testar a seleção automática do dia fora do período da viagem, adicione 
 
 Publicado via GitHub Pages a partir da branch `main`, pasta raiz.
 
-Link do Pages: _preencher após ativar o GitHub Pages nas configurações do repositório._
+Link do Pages: https://raremoz7.github.io/viagem---Foz-do-Igua-u-/
 
 As informações vieram de guias de viagem e dados de mapas, não de fontes oficiais, e podem estar desatualizadas. Confirme horários e regras antes de cada passeio.
