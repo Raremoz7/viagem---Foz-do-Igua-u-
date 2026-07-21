@@ -545,6 +545,30 @@ h1.day-title{
 .vcell .vpt{color:var(--ink-soft);}
 .vcell .ves{font-weight:700;color:var(--rust);}
 
+/* ---------- Botoes de lugar (mapa, instagram, google) ---------- */
+.place{margin:12px 0 2px;}
+.block .place{margin:12px 0 0;}
+.place-name{font-size:var(--fs-support);font-weight:700;color:var(--ink);margin-bottom:6px;}
+.place-btns{display:flex;flex-wrap:wrap;gap:8px;}
+.pb{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:44px;
+  padding:0 14px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  font-family:var(--font);
+  font-size:var(--fs-support);
+  font-weight:700;
+  text-decoration:none;
+}
+.pb svg{width:17px;height:17px;flex:none;}
+.pb.map{background:var(--blue-soft);color:var(--blue);border-color:#cdddf0;}
+.pb.insta{background:var(--rust-soft);color:var(--rust);border-color:#f2d6c6;}
+.pb.goog{background:var(--cream);color:var(--ink);}
+.pb.call{background:var(--green);color:#fff;border-color:transparent;}
+
 .pick-group-title{font-size:var(--fs-block);font-weight:700;margin:20px 0 10px;}
 .pick-group-title.py{color:var(--rust);}
 
@@ -658,7 +682,7 @@ var DATA = {
       blocks: [
         { time: "Madrugada", text: "Acordar por volta das 4h30. Voo às 7h10, com duas conexões." },
         { time: "12:30", text: "Chegada em Foz, Uber até o hotel. Check-in, banho e descanso. Almoçar algo leve." },
-        { time: "Noite", text: "Jantar no Bendito. Comida brasileira, no Centro, aberto até meia-noite." }
+        { time: "Noite", text: "Jantar no Bendito. Comida brasileira, no Centro, aberto até meia-noite.", places: ["bendito"] }
       ],
       avisos: [
         { warn: true, text: "As conexões são de 45 minutos, é apertado. Levar remédios e itens essenciais na bagagem de mão." }
@@ -668,9 +692,9 @@ var DATA = {
       id: "d8", dow: "SÁB", num: 8, py: false,
       title: "Sábado 8", name: "Cataratas e Parque das Aves", sub: "Caminhada moderada, tudo plano e com passarela.",
       blocks: [
-        { time: "Manhã cedo", text: "Cataratas do lado brasileiro. Chegar na abertura do parque para pegar menos fila. É a trilha panorâmica, com vista do conjunto todo. Resolve em uma manhã. Almoçar na saída." },
-        { time: "Tarde", text: "Parque das Aves. Em frente à entrada das Cataratas. Cerca de 1h30, terreno plano." },
-        { time: "Noite", text: "Jantar italiano. BONA ou La Toscana." }
+        { time: "Manhã cedo", text: "Cataratas do lado brasileiro. Chegar na abertura do parque para pegar menos fila. É a trilha panorâmica, com vista do conjunto todo. Resolve em uma manhã. Almoçar na saída.", places: ["cataratas_br"] },
+        { time: "Tarde", text: "Parque das Aves. Em frente à entrada das Cataratas. Cerca de 1h30, terreno plano.", places: ["parque_aves"] },
+        { time: "Noite", text: "Jantar italiano. BONA ou La Toscana.", places: ["bona", "latoscana"] }
       ],
       avisos: [
         { warn: false, text: "A La Toscana só abre à noite, das 18h às 23h." }
@@ -681,8 +705,8 @@ var DATA = {
       title: "Domingo 9", name: "Dia leve", sub: "Descanso antes do dia de compras.",
       blocks: [
         { time: "Manhã", text: "Sem compromisso. Dormir até mais tarde e aproveitar o hotel." },
-        { time: "Fim da tarde", text: "Marco das Três Fronteiras. Pôr do sol sobre o encontro dos rios, com Brasil, Argentina e Paraguai à vista." },
-        { time: "Noite", text: "Bar com música ao vivo. Ibiza Deck Bar ou Capitão Bar, os dois na Avenida Jorge Schimmelpfeng." }
+        { time: "Fim da tarde", text: "Marco das Três Fronteiras. Pôr do sol sobre o encontro dos rios, com Brasil, Argentina e Paraguai à vista.", places: ["marco"] },
+        { time: "Noite", text: "Bar com música ao vivo. Ibiza Deck Bar ou Capitão Bar, os dois na Avenida Jorge Schimmelpfeng.", places: ["ibiza", "capitao"] }
       ],
       avisos: [
         { warn: false, text: "O Ibiza Deck Bar fecha às terças. Indo no domingo, tudo certo." }
@@ -693,7 +717,7 @@ var DATA = {
       title: "Segunda 10", name: "Paraguai", sub: "Compras em Ciudad del Este. Único dia fora do Brasil.",
       blocks: [
         { time: "07:30", text: "Transfer sai do hotel. Transporte contratado, que busca no hotel e tem horário marcado de volta. Reservar com antecedência." },
-        { time: "Manhã", text: "Começar pelas lojas grandes. Shopping China, Shopping Paris, Monalisa e similares. Deixar as prioridades para o começo do dia, enquanto está vazio." },
+        { time: "Manhã", text: "Começar pelas lojas grandes. Shopping China, Shopping Paris, Monalisa e similares. Deixar as prioridades para o começo do dia, enquanto está vazio.", places: ["shopping_china", "shopping_paris", "monalisa"] },
         { time: "Até 16h", text: "Encerrar as compras. A maioria das lojas fecha entre 16h e 17h. Quem sai no horário do fechamento pega o pior trânsito na Ponte da Amizade." }
       ],
       avisos: [],
@@ -704,7 +728,7 @@ var DATA = {
       title: "Terça 11", name: "Dia coringa", sub: "Guardado de propósito.",
       blocks: [
         { time: "Dia", text: "Livre ou segunda ida ao Paraguai. Se faltou comprar algo, ou se algum produto veio com problema, é neste dia que dá para resolver. Terça é dia útil e o comércio funciona normal." },
-        { time: "20:30", text: "Rafain Churrascaria Show. Jantar em rodízio com show de danças latino-americanas. Reservar antes." }
+        { time: "20:30", text: "Rafain Churrascaria Show. Jantar em rodízio com show de danças latino-americanas. Reservar antes.", places: ["rafain"] }
       ],
       avisos: []
     },
@@ -726,7 +750,7 @@ var DATA = {
     porque: "O comércio de Ciudad del Este funciona de segunda a sábado, e no domingo a maior parte fecha. Dia de semana tem bem menos movimento que fim de semana. Indo na segunda ainda sobra a terça, caso falte comprar algo ou precise trocar um produto.",
     roteiro: [
       { time: "07:30", text: "Transfer sai do hotel. Transporte contratado, que busca no hotel e tem horário marcado de volta. Reservar com antecedência." },
-      { time: "Manhã", text: "Começar pelas lojas grandes. Shopping China, Shopping Paris, Monalisa e similares. Deixar as prioridades para o começo do dia, enquanto está vazio." },
+      { time: "Manhã", text: "Começar pelas lojas grandes. Shopping China, Shopping Paris, Monalisa e similares. Deixar as prioridades para o começo do dia, enquanto está vazio.", places: ["shopping_china", "shopping_paris", "monalisa"] },
       { time: "Até 16h", text: "Encerrar as compras. A maioria das lojas fecha entre 16h e 17h. Quem sai no horário do fechamento pega o pior trânsito na Ponte da Amizade." }
     ],
     cota: [
@@ -745,26 +769,26 @@ var DATA = {
   extras: [
     {
       cat: "Foz, pouca caminhada", py: false, items: [
-        { n: "Templo Budista Chen Tien", d: "Estátuas grandes e jardim." },
-        { n: "Mesquita Omar Ibn Al-Khattab", d: "Aberta à visitação, próxima ao centro." },
-        { n: "Catedral Nossa Senhora de Guadalupe", d: "Um dos prédios mais imponentes da cidade e pouco visitado." },
-        { n: "Itaipu, visita Panorâmica", d: "De ônibus, com paradas em mirantes. Quase tudo sentado." },
-        { n: "Passeio de barco Kattamaram", d: "Pôr do sol no rio, passando pelas três pontes. Saída por volta das 17h, cerca de 2h." }
+        { n: "Templo Budista Chen Tien", d: "Estátuas grandes e jardim.", id: "templo" },
+        { n: "Mesquita Omar Ibn Al-Khattab", d: "Aberta à visitação, próxima ao centro.", id: "mesquita" },
+        { n: "Catedral Nossa Senhora de Guadalupe", d: "Um dos prédios mais imponentes da cidade e pouco visitado.", id: "catedral_guadalupe" },
+        { n: "Itaipu, visita Panorâmica", d: "De ônibus, com paradas em mirantes. Quase tudo sentado.", id: "itaipu_panoramica" },
+        { n: "Passeio de barco Kattamaram", d: "Pôr do sol no rio, passando pelas três pontes. Saída por volta das 17h, cerca de 2h.", id: "kattamaram" }
       ]
     },
     {
       cat: "Foz, caminhada moderada", py: false, items: [
-        { n: "AquaFoz", d: "Aquário, a poucos metros da entrada das Cataratas." },
-        { n: "Dreams Park Show", d: "Museu de Cera, Vale dos Dinossauros, Ice Bar e Maravilhas do Mundo, na Avenida das Cataratas." },
-        { n: "Cataratas do lado argentino", d: "Mais impressionante que o brasileiro, mas é dia inteiro e bem mais cansativo." }
+        { n: "AquaFoz", d: "Aquário, a poucos metros da entrada das Cataratas.", id: "aquafoz" },
+        { n: "Dreams Park Show", d: "Museu de Cera, Vale dos Dinossauros, Ice Bar e Maravilhas do Mundo, na Avenida das Cataratas.", id: "dreams" },
+        { n: "Cataratas do lado argentino", d: "Mais impressionante que o brasileiro, mas é dia inteiro e bem mais cansativo.", id: "cataratas_ar" }
       ]
     },
     {
       cat: "Paraguai, fora da zona comercial", py: true, items: [
-        { n: "Saltos del Monday", d: "Cachoeiras cercadas de mata nativa." },
-        { n: "Itaipu pelo lado paraguaio", d: "Com o Museu da Terra Guarani no complexo." },
-        { n: "Catedral San Blas", d: "No centro." },
-        { n: "Lago de la República", d: "Área verde com pista de caminhada." }
+        { n: "Saltos del Monday", d: "Cachoeiras cercadas de mata nativa.", id: "saltos_monday" },
+        { n: "Itaipu pelo lado paraguaio", d: "Com o Museu da Terra Guarani no complexo.", id: "itaipu_py" },
+        { n: "Catedral San Blas", d: "No centro.", id: "catedral_san_blas" },
+        { n: "Lago de la República", d: "Área verde com pista de caminhada.", id: "lago_republica" }
       ],
       aviso: "Sair da zona comercial significa sair do trajeto do transfer. Combinar com a operadora antes, porque o transporte tem horário fixo de volta e não vai esperar."
     }
@@ -803,14 +827,7 @@ var DATA = {
     }
   ],
 
-  contatos: [
-    { n: "Bendito", a: "Rua Marechal Deodoro, 816, Centro", t: "+55 45 3029-7373" },
-    { n: "BONA Gastronomia Italiana", a: "Rua Almirante Barroso, 883, Centro", t: "+55 45 99924-7162" },
-    { n: "La Toscana", a: "Rua Marechal Floriano Peixoto, 799, Centro", t: "+55 45 99144-6805" },
-    { n: "Rafain Churrascaria Show", a: "Avenida das Cataratas, 1749, Yolanda", t: "+55 45 3523-1177" },
-    { n: "Capitão Bar", a: "Avenida Jorge Schimmelpfeng, 288, Centro", t: "+55 45 99962-0400" },
-    { n: "Ibiza Deck Bar", a: "Avenida Jorge Schimmelpfeng, 372, Centro", t: "+55 45 98836-7085" }
-  ],
+  contatoIds: ["bendito", "bona", "latoscana", "rafain", "capitao", "ibiza"],
 
   frases: [
     {
@@ -929,19 +946,50 @@ var DATA = {
   tempo: {
     intro: "Se um passeio acabar cedo ou sobrar uma tarde, aqui vão opções rápidas. A lista completa de plano B está na aba Extras.",
     foz: [
-      { n: "Marco das Três Fronteiras", d: "Pôr do sol sobre o encontro dos rios, com Brasil, Argentina e Paraguai à vista." },
-      { n: "Passeio de barco Kattamaram", d: "Pôr do sol no rio, passando pelas três pontes. Saída por volta das 17h, cerca de 2h." },
-      { n: "Templo Budista Chen Tien", d: "Estátuas grandes e jardim. Pouca caminhada." },
-      { n: "AquaFoz", d: "Aquário, a poucos metros da entrada das Cataratas." }
+      { n: "Marco das Três Fronteiras", d: "Pôr do sol sobre o encontro dos rios, com Brasil, Argentina e Paraguai à vista.", id: "marco" },
+      { n: "Passeio de barco Kattamaram", d: "Pôr do sol no rio, passando pelas três pontes. Saída por volta das 17h, cerca de 2h.", id: "kattamaram" },
+      { n: "Templo Budista Chen Tien", d: "Estátuas grandes e jardim. Pouca caminhada.", id: "templo" },
+      { n: "AquaFoz", d: "Aquário, a poucos metros da entrada das Cataratas.", id: "aquafoz" }
     ],
     py: [
-      { n: "Saltos del Monday", d: "Cachoeiras cercadas de mata nativa." },
-      { n: "Itaipu pelo lado paraguaio", d: "Com o Museu da Terra Guarani no complexo." },
-      { n: "Catedral San Blas", d: "No centro de Ciudad del Este." },
-      { n: "Lago de la República", d: "Área verde com pista de caminhada." }
+      { n: "Saltos del Monday", d: "Cachoeiras cercadas de mata nativa.", id: "saltos_monday" },
+      { n: "Itaipu pelo lado paraguaio", d: "Com o Museu da Terra Guarani no complexo.", id: "itaipu_py" },
+      { n: "Catedral San Blas", d: "No centro de Ciudad del Este.", id: "catedral_san_blas" },
+      { n: "Lago de la República", d: "Área verde com pista de caminhada.", id: "lago_republica" }
     ],
     aviso: "Para os passeios do lado paraguaio, sair da zona comercial significa sair do trajeto do transfer. Combinar com a operadora antes, porque o transporte tem horário fixo de volta e não vai esperar."
   }
+};
+
+/* Registro central de lugares. ig = handle verificado do Instagram; sem ig,
+   o botao faz uma busca segura que cai na conta certa, sem chutar handle. */
+var PLACES = {
+  bendito: { n: "Bendito", city: "Foz do Iguaçu", addr: "Rua Marechal Deodoro, 816, Centro", tel: "+55 45 3029-7373", ig: "benditofoz" },
+  bona: { n: "BONA Gastronomia Italiana", city: "Foz do Iguaçu", addr: "Rua Almirante Barroso, 883, Centro", tel: "+55 45 99924-7162", ig: "bonatrattoria" },
+  latoscana: { n: "La Toscana", city: "Foz do Iguaçu", addr: "Rua Marechal Floriano Peixoto, 799, Centro", tel: "+55 45 99144-6805", ig: "latoscanafoz" },
+  rafain: { n: "Rafain Churrascaria Show", city: "Foz do Iguaçu", addr: "Avenida das Cataratas, 1749, Yolanda", tel: "+55 45 3523-1177", ig: "rafainchurrascariashow" },
+  capitao: { n: "Capitão Bar", city: "Foz do Iguaçu", addr: "Avenida Jorge Schimmelpfeng, 288, Centro", tel: "+55 45 99962-0400", ig: "capitaobarfoz" },
+  ibiza: { n: "Ibiza Deck Bar", city: "Foz do Iguaçu", addr: "Avenida Jorge Schimmelpfeng, 372, Centro", tel: "+55 45 98836-7085", ig: "ibizadeckbar" },
+
+  cataratas_br: { n: "Cataratas do Iguaçu, lado brasileiro", city: "Foz do Iguaçu" },
+  parque_aves: { n: "Parque das Aves", city: "Foz do Iguaçu", ig: "parquedasaves" },
+  marco: { n: "Marco das Três Fronteiras", city: "Foz do Iguaçu" },
+  templo: { n: "Templo Budista Chen Tien", city: "Foz do Iguaçu" },
+  mesquita: { n: "Mesquita Omar Ibn Al-Khattab", city: "Foz do Iguaçu" },
+  catedral_guadalupe: { n: "Catedral Nossa Senhora de Guadalupe", city: "Foz do Iguaçu" },
+  itaipu_panoramica: { n: "Itaipu Binacional", city: "Foz do Iguaçu" },
+  kattamaram: { n: "Kattamaram Passeio de Barco", city: "Foz do Iguaçu" },
+  aquafoz: { n: "AquaFoz", city: "Foz do Iguaçu", ig: "aquariodefoz" },
+  dreams: { n: "Dreams Park Show", city: "Foz do Iguaçu", ig: "dreamsparkshow" },
+  cataratas_ar: { n: "Cataratas do Iguaçu, lado argentino", city: "Puerto Iguazú Argentina" },
+
+  shopping_china: { n: "Shopping China", city: "Ciudad del Este Paraguai" },
+  shopping_paris: { n: "Shopping Paris", city: "Ciudad del Este Paraguai" },
+  monalisa: { n: "Monalisa", city: "Ciudad del Este Paraguai" },
+  saltos_monday: { n: "Saltos del Monday", city: "Presidente Franco Paraguai" },
+  itaipu_py: { n: "Itaipu lado paraguaio e Museu da Terra Guarani", city: "Hernandarias Paraguai" },
+  catedral_san_blas: { n: "Catedral San Blas", city: "Ciudad del Este Paraguai" },
+  lago_republica: { n: "Lago de la República", city: "Ciudad del Este Paraguai" }
 };
 
 var TABS = [
@@ -1024,6 +1072,39 @@ function telUrl(t) {
   return "tel:" + t.replace(/[^\d+]/g, "");
 }
 
+var ICO_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg>';
+var ICO_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>';
+var ICO_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>';
+var ICO_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3.5h3.2l1.6 4-2.2 1.5a11.5 11.5 0 0 0 4.9 4.9l1.5-2.2 4 1.6V17a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4 5.5a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>';
+
+function placeLinks(p) {
+  var q = p.n + " " + (p.city || "Foz do Iguaçu");
+  var mapsQ = p.n + " " + (p.addr ? p.addr + " " : "") + (p.city || "Foz do Iguaçu");
+  return {
+    map: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapsQ),
+    insta: p.ig
+      ? "https://www.instagram.com/" + p.ig + "/"
+      : "https://www.google.com/search?q=" + encodeURIComponent(q + " instagram"),
+    goog: "https://www.google.com/search?q=" + encodeURIComponent(q)
+  };
+}
+
+// Barra de botoes para um lugar. withName mostra o nome acima dos botoes.
+function placeBtns(id, withName) {
+  var p = PLACES[id];
+  if (!p) return "";
+  var L = placeLinks(p);
+  var btns = '<div class="place-btns">' +
+    '<a class="pb map" href="' + esc(L.map) + '" target="_blank" rel="noopener">' + ICO_PIN + 'Mapa</a>' +
+    '<a class="pb insta" href="' + esc(L.insta) + '" target="_blank" rel="noopener">' + ICO_IG + 'Instagram</a>' +
+    '<a class="pb goog" href="' + esc(L.goog) + '" target="_blank" rel="noopener">' + ICO_SEARCH + 'Google</a>' +
+    '</div>';
+  if (withName) {
+    return '<div class="place"><div class="place-name">' + esc(p.n) + '</div>' + btns + '</div>';
+  }
+  return '<div class="place">' + btns + '</div>';
+}
+
 /* ============================================================
    Trilha de dias
    ============================================================ */
@@ -1056,7 +1137,9 @@ function renderDias() {
 
   d.blocks.forEach(function (b) {
     html += '<div class="block"><div class="time">' + esc(b.time) + '</div>' +
-      '<div class="btext">' + esc(b.text) + '</div></div>';
+      '<div class="btext">' + esc(b.text) + '</div>';
+    if (b.places) { b.places.forEach(function (id) { html += placeBtns(id, true); }); }
+    html += '</div>';
   });
 
   if (d.jump) {
@@ -1097,7 +1180,9 @@ function renderParaguai() {
   html += '<h2 class="section-title">Roteiro do dia</h2>';
   p.roteiro.forEach(function (b) {
     html += '<div class="block"><div class="time">' + esc(b.time) + '</div>' +
-      '<div class="btext">' + esc(b.text) + '</div></div>';
+      '<div class="btext">' + esc(b.text) + '</div>';
+    if (b.places) { b.places.forEach(function (id) { html += placeBtns(id, true); }); }
+    html += '</div>';
   });
 
   html += '<div class="cota">' +
@@ -1228,7 +1313,8 @@ function renderExtras() {
       '<div class="acc-body"><div class="acc-body-inner">';
     cat.items.forEach(function (it) {
       html += '<div class="item"><div class="iname">' + esc(it.n) + '</div>' +
-        '<div class="idesc">' + esc(it.d) + '</div></div>';
+        '<div class="idesc">' + esc(it.d) + '</div>' +
+        (it.id ? placeBtns(it.id, false) : "") + '</div>';
     });
     if (cat.aviso) html += aviso(cat.aviso, false);
     html += '</div></div></div>';
@@ -1295,7 +1381,7 @@ function bindChecklist() {
 function renderContatos() {
   var f = DATA.flights;
   var html = '<h1 class="day-title">Contatos</h1>';
-  html += '<p class="day-sub">Toque para ligar ou abrir no mapa.</p>';
+  html += '<p class="day-sub">Toque para ligar, abrir no mapa, ver no Instagram ou buscar no Google.</p>';
 
   html += '<div class="voo-card">' +
     '<div class="kicker">' + esc(f.airline) + ' · código de reserva</div>' +
@@ -1311,13 +1397,18 @@ function renderContatos() {
   html += '</div>';
   html += aviso("As conexões da ida são de 45 minutos, é apertado. Levar remédios e itens essenciais na bagagem de mão.", true);
 
-  DATA.contatos.forEach(function (c) {
+  DATA.contatoIds.forEach(function (id) {
+    var p = PLACES[id];
+    if (!p) return;
+    var L = placeLinks(p);
     html += '<div class="contact">' +
-      '<div class="cname">' + esc(c.n) + '</div>' +
-      '<div class="caddr">' + esc(c.a) + '</div>' +
-      '<div class="actions">' +
-      '<a class="call" href="' + esc(telUrl(c.t)) + '">Ligar</a>' +
-      '<a class="map" href="' + esc(mapUrl(c.n, c.a)) + '" target="_blank" rel="noopener">Ver no mapa</a>' +
+      '<div class="cname">' + esc(p.n) + '</div>' +
+      '<div class="caddr">' + esc(p.addr) + '</div>' +
+      '<div class="place-btns">' +
+      '<a class="pb call" href="' + esc(telUrl(p.tel)) + '">' + ICO_PHONE + 'Ligar</a>' +
+      '<a class="pb map" href="' + esc(L.map) + '" target="_blank" rel="noopener">' + ICO_PIN + 'Mapa</a>' +
+      '<a class="pb insta" href="' + esc(L.insta) + '" target="_blank" rel="noopener">' + ICO_IG + 'Instagram</a>' +
+      '<a class="pb goog" href="' + esc(L.goog) + '" target="_blank" rel="noopener">' + ICO_SEARCH + 'Google</a>' +
       '</div></div>';
   });
 
@@ -1382,12 +1473,14 @@ function renderTempo() {
 
   html += '<div class="pick-group-title">Em Foz</div>';
   t.foz.forEach(function (it) {
-    html += '<div class="block"><div class="btext"><strong>' + esc(it.n) + '</strong><br>' + esc(it.d) + '</div></div>';
+    html += '<div class="block"><div class="btext"><strong>' + esc(it.n) + '</strong><br>' + esc(it.d) + '</div>' +
+      (it.id ? placeBtns(it.id, false) : "") + '</div>';
   });
 
   html += '<div class="pick-group-title py">No Paraguai</div>';
   t.py.forEach(function (it) {
-    html += '<div class="block"><div class="btext"><strong>' + esc(it.n) + '</strong><br>' + esc(it.d) + '</div></div>';
+    html += '<div class="block"><div class="btext"><strong>' + esc(it.n) + '</strong><br>' + esc(it.d) + '</div>' +
+      (it.id ? placeBtns(it.id, false) : "") + '</div>';
   });
   html += aviso(t.aviso, false);
 
