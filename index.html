@@ -471,6 +471,71 @@ h1.day-title{
   padding-top:14px;
 }
 
+/* ---------- Ferramentas do dia / paginas focadas ---------- */
+.tools{margin:4px 0 20px;}
+.tool-btn{
+  width:100%;
+  min-height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  font-family:var(--font);
+  text-align:left;
+  cursor:pointer;
+  margin-bottom:10px;
+}
+.tool-btn .tb-main{font-size:var(--fs-body);font-weight:700;color:var(--ink);}
+.tool-btn .tb-sub{display:block;font-size:var(--fs-support);font-weight:400;color:var(--ink-soft);margin-top:2px;}
+.tool-btn .chev{flex:none;color:var(--rust);}
+
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:48px;
+  padding:0 8px 0 4px;
+  margin:0 0 4px -4px;
+  background:transparent;
+  border:0;
+  color:var(--rust);
+  font-family:var(--font);
+  font-size:var(--fs-support);
+  font-weight:700;
+  cursor:pointer;
+}
+
+.phrase-group{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:2px 16px;
+  margin-bottom:14px;
+}
+.phrase{padding:12px 0;border-top:1px solid var(--line);}
+.phrase:first-child{border-top:0;}
+.phrase .p-pt{font-size:var(--fs-support);color:var(--ink-soft);}
+.phrase .p-es{font-size:var(--fs-body);font-weight:700;color:var(--rust);margin:1px 0;}
+.phrase .p-pr{font-size:var(--fs-support);color:var(--ink-soft);font-style:italic;}
+
+.numgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;}
+.numcell{
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:var(--fs-support);
+}
+.numcell b{font-weight:800;color:var(--rust);margin-right:6px;}
+.numcell .np{color:var(--ink-soft);}
+
+.pick-group-title{font-size:var(--fs-block);font-weight:700;margin:20px 0 10px;}
+.pick-group-title.py{color:var(--rust);}
+
 /* ---------- Barra de abas ---------- */
 .tabbar{
   position:fixed;
@@ -531,6 +596,8 @@ h1.day-title{
   <section class="panel" id="panel-extras" role="tabpanel" aria-label="Extras"></section>
   <section class="panel" id="panel-lista" role="tabpanel" aria-label="Lista"></section>
   <section class="panel" id="panel-contatos" role="tabpanel" aria-label="Contatos"></section>
+  <section class="panel" id="panel-frases" aria-label="Frases em espanhol"></section>
+  <section class="panel" id="panel-tempo" aria-label="Se sobrar tempo"></section>
 </main>
 
 <nav class="tabbar" id="tabbar" aria-label="Navegação principal"></nav>
@@ -731,7 +798,99 @@ var DATA = {
     { n: "Rafain Churrascaria Show", a: "Avenida das Cataratas, 1749, Yolanda", t: "+55 45 3523-1177" },
     { n: "Capitão Bar", a: "Avenida Jorge Schimmelpfeng, 288, Centro", t: "+55 45 99962-0400" },
     { n: "Ibiza Deck Bar", a: "Avenida Jorge Schimmelpfeng, 372, Centro", t: "+55 45 98836-7085" }
-  ]
+  ],
+
+  frases: [
+    {
+      grupo: "Cumprimentar e ser educado", itens: [
+        { pt: "Bom dia", es: "Buenos días", pr: "buénos días" },
+        { pt: "Boa tarde", es: "Buenas tardes", pr: "buénas tárdes" },
+        { pt: "Tudo bem?", es: "¿Qué tal?", pr: "ke tal" },
+        { pt: "Por favor", es: "Por favor", pr: "por favór" },
+        { pt: "Obrigado / Obrigada", es: "Gracias", pr: "grásias" },
+        { pt: "Com licença, desculpe", es: "Disculpe", pr: "diskúlpe" }
+      ]
+    },
+    {
+      grupo: "Perguntar o preço", itens: [
+        { pt: "Quanto custa?", es: "¿Cuánto cuesta?", pr: "cuánto cuésta" },
+        { pt: "Quanto é tudo junto?", es: "¿Cuánto es todo junto?", pr: "cuánto es tódo húnto" },
+        { pt: "Tem mais barato?", es: "¿Tiene algo más barato?", pr: "tiéne álgo mas baráto" },
+        { pt: "Qual é o preço final?", es: "¿Cuál es el precio final?", pr: "cual es el présio finál" },
+        { pt: "Me mostra outro modelo?", es: "¿Me muestra otro modelo?", pr: "me muéstra ótro modélo" }
+      ]
+    },
+    {
+      grupo: "Pechinchar e pedir desconto", itens: [
+        { pt: "Está muito caro", es: "Está muy caro", pr: "está mui cáro" },
+        { pt: "Pode fazer um desconto?", es: "¿Me puede hacer un descuento?", pr: "me puéde asér un descuénto" },
+        { pt: "Se eu levar dois, melhora o preço?", es: "Si llevo dos, ¿mejora el precio?", pr: "si yévo dos, mejóra el présio" },
+        { pt: "É o melhor preço?", es: "¿Es el mejor precio?", pr: "es el mejór présio" },
+        { pt: "Vou pensar", es: "Lo voy a pensar", pr: "lo voi a pensár" }
+      ]
+    },
+    {
+      grupo: "Fechar e pagar", itens: [
+        { pt: "Vou levar", es: "Me lo llevo", pr: "me lo yévo" },
+        { pt: "Aceita cartão?", es: "¿Acepta tarjeta?", pr: "asépta tarhéta" },
+        { pt: "Só tenho dólar", es: "Solo tengo dólares", pr: "sólo téngo dólares" },
+        { pt: "Aceita real?", es: "¿Acepta reales?", pr: "asépta reáles" },
+        { pt: "Pode embrulhar?", es: "¿Me lo puede envolver?", pr: "me lo puéde envolvér" },
+        { pt: "Me dá o recibo, por favor", es: "¿Me da el recibo, por favor?", pr: "me da el resíbo por favór" }
+      ]
+    },
+    {
+      grupo: "Sair sem comprar, com educação", itens: [
+        { pt: "Só estou olhando", es: "Solo estoy mirando", pr: "sólo estói mirándo" },
+        { pt: "Obrigado, vou dar uma volta", es: "Gracias, voy a dar una vuelta", pr: "grásias, voi a dar úna vuélta" },
+        { pt: "Volto depois", es: "Vuelvo después", pr: "vuélvo despué" }
+      ]
+    }
+  ],
+
+  numeros: [
+    { n: "1", es: "uno", pr: "úno" },
+    { n: "2", es: "dos", pr: "dos" },
+    { n: "3", es: "tres", pr: "tres" },
+    { n: "4", es: "cuatro", pr: "cuátro" },
+    { n: "5", es: "cinco", pr: "sínco" },
+    { n: "6", es: "seis", pr: "séis" },
+    { n: "7", es: "siete", pr: "siéte" },
+    { n: "8", es: "ocho", pr: "ócho" },
+    { n: "9", es: "nueve", pr: "nuéve" },
+    { n: "10", es: "diez", pr: "diés" },
+    { n: "20", es: "veinte", pr: "véinte" },
+    { n: "50", es: "cincuenta", pr: "sincuénta" },
+    { n: "100", es: "cien", pr: "sien" },
+    { n: "500", es: "quinientos", pr: "kiniéntos" },
+    { n: "1000", es: "mil", pr: "mil" }
+  ],
+
+  dinheiro: [
+    { pt: "Dinheiro em espécie", es: "Efectivo", pr: "efectívo" },
+    { pt: "Barato", es: "Barato", pr: "baráto" },
+    { pt: "Caro", es: "Caro", pr: "cáro" },
+    { pt: "Desconto", es: "Descuento", pr: "descuénto" },
+    { pt: "Metade", es: "La mitad", pr: "la mitád" },
+    { pt: "O troco", es: "El vuelto", pr: "el vuélto" }
+  ],
+
+  tempo: {
+    intro: "Se um passeio acabar cedo ou sobrar uma tarde, aqui vão opções rápidas. A lista completa de plano B está na aba Extras.",
+    foz: [
+      { n: "Marco das Três Fronteiras", d: "Pôr do sol sobre o encontro dos rios, com Brasil, Argentina e Paraguai à vista." },
+      { n: "Passeio de barco Kattamaram", d: "Pôr do sol no rio, passando pelas três pontes. Saída por volta das 17h, cerca de 2h." },
+      { n: "Templo Budista Chen Tien", d: "Estátuas grandes e jardim. Pouca caminhada." },
+      { n: "AquaFoz", d: "Aquário, a poucos metros da entrada das Cataratas." }
+    ],
+    py: [
+      { n: "Saltos del Monday", d: "Cachoeiras cercadas de mata nativa." },
+      { n: "Itaipu pelo lado paraguaio", d: "Com o Museu da Terra Guarani no complexo." },
+      { n: "Catedral San Blas", d: "No centro de Ciudad del Este." },
+      { n: "Lago de la República", d: "Área verde com pista de caminhada." }
+    ],
+    aviso: "Para os passeios do lado paraguaio, sair da zona comercial significa sair do trajeto do transfer. Combinar com a operadora antes, porque o transporte tem horário fixo de volta e não vai esperar."
+  }
 };
 
 var TABS = [
@@ -761,6 +920,7 @@ var INFO_SVG = '<svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill
    ============================================================ */
 var state = {
   tab: "dias",
+  sub: null,
   day: "d7",
   scale: 1,
   checklist: {},
@@ -874,6 +1034,11 @@ function renderParaguai() {
   html += '<h1 class="day-title">Paraguai</h1>';
   html += '<p class="day-name py">Ciudad del Este</p>';
   html += '<p class="day-sub">Segunda 10, dia de compras.</p>';
+
+  html += '<div class="tools">' +
+    toolBtn("frases", "Frases em espanhol", "Para negociar em Ciudad del Este") +
+    toolBtn("tempo", "Se sobrar tempo", "Sugestões para uma folga no dia") +
+    '</div>';
 
   html += '<h2 class="section-title">Por que segunda-feira</h2>';
   html += '<p class="lead">' + esc(p.porque) + '</p>';
@@ -1111,6 +1276,81 @@ function renderContatos() {
 }
 
 /* ============================================================
+   Paginas focadas: Frases e Se sobrar tempo
+   ============================================================ */
+var CHEV = '<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function toolBtn(sub, main, desc) {
+  return '<button type="button" class="tool-btn" data-sub="' + sub + '">' +
+    '<span><span class="tb-main">' + esc(main) + '</span>' +
+    '<span class="tb-sub">' + esc(desc) + '</span></span>' + CHEV + '</button>';
+}
+
+function backBtn() {
+  return '<button type="button" class="back" data-back="1">' + BACK + ' Voltar ao Paraguai</button>';
+}
+
+function renderFrases() {
+  var html = backBtn();
+  html += '<h1 class="day-title">Frases em espanhol</h1>';
+  html += '<p class="day-sub">Em Ciudad del Este muita gente entende português. Estas frases ajudam quando não entendem, sem depender do tradutor.</p>';
+
+  DATA.frases.forEach(function (g) {
+    html += '<h2 class="section-title">' + esc(g.grupo) + '</h2>';
+    html += '<div class="phrase-group">';
+    g.itens.forEach(function (f) {
+      html += '<div class="phrase">' +
+        '<div class="p-pt">' + esc(f.pt) + '</div>' +
+        '<div class="p-es">' + esc(f.es) + '</div>' +
+        '<div class="p-pr">fala: ' + esc(f.pr) + '</div>' +
+        '</div>';
+    });
+    html += '</div>';
+  });
+
+  html += '<h2 class="section-title">Números</h2>';
+  html += '<div class="numgrid">' + DATA.numeros.map(function (x) {
+    return '<div class="numcell"><b>' + esc(x.n) + '</b>' + esc(x.es) + ' <span class="np">· ' + esc(x.pr) + '</span></div>';
+  }).join("") + '</div>';
+
+  html += '<h2 class="section-title">Dinheiro</h2>';
+  html += '<div class="phrase-group">';
+  DATA.dinheiro.forEach(function (f) {
+    html += '<div class="phrase">' +
+      '<div class="p-pt">' + esc(f.pt) + '</div>' +
+      '<div class="p-es">' + esc(f.es) + '</div>' +
+      '<div class="p-pr">fala: ' + esc(f.pr) + '</div>' +
+      '</div>';
+  });
+  html += '</div>';
+
+  html += '<p class="footnote">A pronúncia é aproximada, só para arriscar falar. O importante é ser entendido, não o sotaque.</p>';
+  document.getElementById("panel-frases").innerHTML = html;
+}
+
+function renderTempo() {
+  var t = DATA.tempo;
+  var html = backBtn();
+  html += '<h1 class="day-title">Se sobrar tempo</h1>';
+  html += '<p class="day-sub">' + esc(t.intro) + '</p>';
+
+  html += '<div class="pick-group-title">Em Foz</div>';
+  t.foz.forEach(function (it) {
+    html += '<div class="block"><div class="btext"><strong>' + esc(it.n) + '</strong><br>' + esc(it.d) + '</div></div>';
+  });
+
+  html += '<div class="pick-group-title py">No Paraguai</div>';
+  t.py.forEach(function (it) {
+    html += '<div class="block"><div class="btext"><strong>' + esc(it.n) + '</strong><br>' + esc(it.d) + '</div></div>';
+  });
+  html += aviso(t.aviso, false);
+
+  html += '<button type="button" class="jump" data-jump="extras">Ver todos os extras <span aria-hidden="true">›</span></button>';
+  document.getElementById("panel-tempo").innerHTML = html;
+}
+
+/* ============================================================
    Abas / roteamento
    ============================================================ */
 function renderTabbar() {
@@ -1124,8 +1364,11 @@ function renderTabbar() {
 function setTab(tab, fromHash) {
   if (TABS.map(function (t) { return t.id; }).indexOf(tab) === -1) tab = "dias";
   state.tab = tab;
+  state.sub = null;
   store.set("foz:tab", tab);
 
+  document.getElementById("panel-frases").classList.remove("active");
+  document.getElementById("panel-tempo").classList.remove("active");
   TABS.forEach(function (t) {
     document.getElementById("panel-" + t.id).classList.toggle("active", t.id === tab);
   });
@@ -1140,6 +1383,31 @@ function setTab(tab, fromHash) {
     try { history.replaceState(null, "", "#" + tab); } catch (e) {}
   }
   window.scrollTo(0, 0);
+}
+
+function openSub(name) {
+  if (name !== "frases" && name !== "tempo") { setTab("paraguai"); return; }
+  state.sub = name;
+  TABS.forEach(function (t) { document.getElementById("panel-" + t.id).classList.remove("active"); });
+  document.getElementById("panel-frases").classList.toggle("active", name === "frases");
+  document.getElementById("panel-tempo").classList.toggle("active", name === "tempo");
+  // Paraguai continua como aba de origem, destacada na barra
+  document.querySelectorAll("#tabbar button").forEach(function (b) {
+    b.setAttribute("aria-current", b.getAttribute("data-tab") === "paraguai" ? "true" : "false");
+  });
+  document.getElementById("trailWrap").style.display = "none";
+  if (location.hash !== "#" + name) { try { history.replaceState(null, "", "#" + name); } catch (e) {} }
+  window.scrollTo(0, 0);
+}
+
+function closeSub() {
+  setTab("paraguai");
+}
+
+function route(h) {
+  h = (h || "").replace("#", "");
+  if (h === "frases" || h === "tempo") { openSub(h); return; }
+  setTab(h || state.tab, true);
 }
 
 function setDay(id) {
@@ -1176,12 +1444,15 @@ function bindGlobal() {
     if (b) setTab(b.getAttribute("data-tab"));
   });
   document.getElementById("main").addEventListener("click", function (e) {
+    var back = e.target.closest("[data-back]");
+    if (back) { closeSub(); return; }
+    var sub = e.target.closest("[data-sub]");
+    if (sub) { openSub(sub.getAttribute("data-sub")); return; }
     var j = e.target.closest("[data-jump]");
-    if (j) setTab(j.getAttribute("data-jump"));
+    if (j) { setTab(j.getAttribute("data-jump")); return; }
   });
   window.addEventListener("hashchange", function () {
-    var h = location.hash.replace("#", "");
-    if (h) setTab(h, true);
+    route(location.hash);
   });
 }
 
@@ -1204,6 +1475,8 @@ function init() {
   renderExtras();
   renderLista();
   renderContatos();
+  renderFrases();
+  renderTempo();
 
   // Aplica estado do controle de escala nos botoes
   document.querySelectorAll(".scale-ctrl button").forEach(function (b) {
@@ -1211,7 +1484,7 @@ function init() {
   });
 
   bindGlobal();
-  setTab(state.tab, true);
+  route(location.hash || "#" + state.tab);
 }
 
 document.addEventListener("DOMContentLoaded", init);
