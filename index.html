@@ -688,10 +688,12 @@ var DATA = {
       blocks: [
         { time: "Madrugada", text: "Acordar por volta das 4h30. Voo às 7h10, com duas conexões." },
         { time: "12:30", text: "Chegada em Foz, Uber até o hotel. Check-in, banho e descanso. Almoçar algo leve." },
+        { time: "Fim da tarde", text: "Trocar o dólar antes do Paraguai. As casas ficam no Centro, perto do hotel, e abrem até as 18h em dia útil. Dá para resolver a caminho do jantar. Cotar em duas ou três antes de fechar, pedir a cotação de venda do dólar turismo (de preferência pelo VET, que já inclui IOF e taxas) e pedir notas em bom estado e de valores variados. Foz costuma dar cotação melhor que Brasília e que as casas do próprio Paraguai.", places: ["iguassu_cambio", "k2_cambio"] },
         { time: "Noite", text: "Jantar no Bendito. Comida brasileira, no Centro, aberto até meia-noite.", places: ["bendito"] }
       ],
       avisos: [
-        { warn: true, text: "As conexões são de 45 minutos, é apertado. Levar remédios e itens essenciais na bagagem de mão." }
+        { warn: true, text: "As conexões são de 45 minutos, é apertado. Levar remédios e itens essenciais na bagagem de mão." },
+        { warn: false, text: "Trocar na sexta evita o aperto: sábado as casas de câmbio fecham ao meio-dia (e de manhã você já vai cedo para as Cataratas) e no domingo a maioria não abre." }
       ]
     },
     {
@@ -988,6 +990,9 @@ var PLACES = {
   aquafoz: { n: "AquaFoz", city: "Foz do Iguaçu", ig: "aquariodefoz" },
   dreams: { n: "Dreams Park Show", city: "Foz do Iguaçu", ig: "dreamsparkshow" },
   cataratas_ar: { n: "Cataratas do Iguaçu, lado argentino", city: "Puerto Iguazú Argentina" },
+
+  iguassu_cambio: { n: "Iguassu Câmbio", city: "Foz do Iguaçu", addr: "Av. Jorge Schimmelpfeng, 683, Centro" },
+  k2_cambio: { n: "K2 Câmbio", city: "Foz do Iguaçu", addr: "Av. Paraná, 1500, Centro", tel: "+55 45 3523-0565" },
 
   shopping_china: { n: "Shopping China", city: "Ciudad del Este Paraguai" },
   shopping_paris: { n: "Shopping Paris", city: "Ciudad del Este Paraguai" },
